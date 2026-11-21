@@ -17,6 +17,8 @@
         $sql_cargar_form = "SELECT * FROM temas WHERE id_tema = ?";
         $stmt = mysqli_prepare($conexion, $sql_cargar_form);
 
+        $errores = [];
+
         if($stmt){
             mysqli_stmt_bind_param($stmt, 'i', $id_tema);
             mysqli_stmt_execute($stmt);
@@ -26,16 +28,23 @@
 
             if($tema){
                 if($tema['id_usuario'] != $id_usuario_actual){
-                    echo "<p>No tienes permiso para editar este tema</p>";
+                    $errores['usuario'] = 'No tenes permiso para editar este tema';
                 }
                 
                 $tiempo_creacion = strtotime($tema['fecha_creacion']);
                 $limite_tiempo = strtotime('-24 hours'); // 24 horas
 
                 if($tiempo_creacion < $limite_tiempo){
-                    echo "<p>El plazo limite de 24hs para editar la publicación ya expiro</p>";
+                    $errores['tiempo'] = 'El plazo límite de 24hs para editar la publicación ya expiro.';
                 }
                 
+                if(count($errores) > 0){
+                    $_SESSION['errores'] = $errores;
+
+                    header("Location: paginas/formularioDiscusion.php"); 
+                    exit();
+                }
+
                 $titulo = $tema['titulo'];
                 $contenido = $tema['contenido'];
                 $id_categoria_actual = $tema['id_categoria'];

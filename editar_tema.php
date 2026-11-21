@@ -8,16 +8,27 @@
         $id_categoria = $_POST['categoria'];
         $id_usuario_actual = 1; // valor de prueba hasta aplicar session
 
+        $errores = [];
+
         if (empty($titulo) || empty($contenido) || empty($id_categoria)) {
-            echo "<p>Todos los campos son obligatorios</p>";
+            $errores['general'] = 'Todos los campos deben ser completos'
         }
 
         if(strlen($titulo) <= 5){
-            echo "<p>El titulo debe tener más de 5 caracteres</p>";
+            $errores['titulo'] = 'El titulo debe tener más de 5 caracteres';
         }
 
         if(strlen($contenido) <= 5){
-            echo "<p>El contenido debe tener más de 5 caracteres</p>";
+            $errores['contenido'] = 'El contenido debe tener más de 5 caracteres';
+        }
+
+
+        if(count($errores) > 0){
+            $_SESSION['errores'] = $errores;
+            $_SESSION['datos'] = $_POST;
+
+            header("Location: paginas/formularioDiscusion.php"); 
+            exit();
         }
 
         $sql_verificar = "SELECT id_usuario, fecha_creacion FROM temas WHERE id_tema = ?";
