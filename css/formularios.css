@@ -25,7 +25,6 @@
     color: #ccc;
 }
 
-/* --- Contenedores de formularios --- */
 .contenedor-centrado {
     max-width: 800px;
     justify-content: center;
@@ -52,7 +51,6 @@
     padding-bottom: 0.5rem;
 }
 
-/* --- Estructura interna del formulario --- */
 .formulario-brutal {
     display: flex;
     flex-direction: column;
@@ -80,6 +78,7 @@
 /* --- Inputs, Selects y Textareas --- */
 .formulario-brutal input[type="text"],
 .formulario-brutal input[type="email"],
+.formulario-brutal input[type="password"],
 .formulario-brutal select,
 .formulario-brutal textarea {
     width: 100%;
@@ -103,7 +102,7 @@
 
 .formulario-brutal input:focus,
 .formulario-brutal select:focus,
-.formulario-brutal textarea:focus {
+.formulario-brutal textarea:focus{
     outline: none;
     background-color: #fff;
     box-shadow: 4px 4px 0px #4ecdc4;
@@ -113,7 +112,6 @@
     resize: vertical;
 }
 
-/* --- Botones y Acciones del formulario --- */
 .form-acciones {
     display: flex;
     justify-content: flex-end;
@@ -129,7 +127,6 @@
     align-items: center;
 }
 
-/* --- Selector de Colores (Formulario Categorías) --- */
 .selector-colores {
     display: flex;
     gap: 1.5rem;
