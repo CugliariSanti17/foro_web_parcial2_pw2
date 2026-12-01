@@ -3,9 +3,9 @@
     session_start();
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $titulo = $_POST['titulo'];
-        $contenido = $_POST['contenido'];
-        $id_categoria = $_POST['categoria'];
+        $titulo = trim($_POST['titulo']);
+        $contenido = trim($_POST['contenido']);
+        $id_categoria = trim($_POST['categoria']);
 
         $id_usuario_actual = 1; //LINEA PROVISORIA HASTA APLICAR SESSION 
 

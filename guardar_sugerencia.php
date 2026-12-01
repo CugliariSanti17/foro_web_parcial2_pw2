@@ -15,7 +15,7 @@
             $errores['general'] = "Todos los campos deben ser completos";
         }
 
-        if(!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)){
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
             $errores['email'] = 'El formato del email es incorrecto';
         }
 

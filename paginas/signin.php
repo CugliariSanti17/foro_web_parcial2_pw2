@@ -74,12 +74,12 @@
 
                 <div class="form-group">
                     <label for="confirm_password">Repetir contraseña</label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                    <input type="password" id="confirm_password" name="confirmar_password" placeholder="••••••••" required>
 
                     <?php 
-                        if(isset($_SESSION['errores']['confirm_password'])){
+                        if(isset($_SESSION['errores']['confirmar_password'])){
                     ?>
-                            <p class="msj-error"><?=$_SESSION['errores']['confirm_password']?></p>
+                            <p class="msj-error"><?=$_SESSION['errores']['confirmar_password']?></p>
                     <?php
                         }
                     ?>
