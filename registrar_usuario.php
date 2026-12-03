@@ -6,7 +6,7 @@
         $username = trim($_POST['username']);
         $email = trim($_POST['email']);
         $contrasenia = trim($_POST['password']);
-        $confirmar_contrasenia = trim($POST['confirmar_password']);
+        $confirmar_contrasenia = trim($_POST['confirmar_password']);
 
         $errores = [];
 
@@ -28,10 +28,36 @@
 
         if(count($errores) > 0){
             $_SESSION['errores'] = $errores;
-            $_SESSION['datos'] = $_POST;
+            $_SESSION['datos'] = [
+                'username' => $username,
+                'email' => $email
+            ];
 
             header("Location: paginas/signin.php"); 
             exit();
         }
+
+        $contrasenia_hasheada = password_hash($contrasenia, PASSWORD_DEFAULT);
+
+        $sql_creacion_usuarios = "INSERT INTO usuarios (username, email, contrasenia, fecha_creacion) VALUES  (?, ?, ?, NOW())";
+
+        $stmt = mysqli_prepare($conexion, $sql_creacion_usuarios);
+
+        if($stmt){
+            mysqli_stmt_bind_param($stmt, 'sss', $username, $email, $contrasenia_hasheada);
+
+            if(mysqli_stmt_execute($stmt)){
+                header("Location: paginas/login.php");
+                exit();
+            }else{
+                die("Error al crear el usuario");
+            }
+
+            mysqli_stmt_close($stmt);
+        }else{
+            die("Error al ejecutar la consulta");
+        }
+    }else{
+        die("Acceso denegado.");
     }
 ?>
