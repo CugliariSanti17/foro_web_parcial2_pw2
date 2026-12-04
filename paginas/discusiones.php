@@ -1,10 +1,16 @@
  <?php 
+
+    session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
+
     require_once '../conexion.php';
 
     require_once '../componentes/filtrado_discusiones.php';
 
-    session_start();
-    
     $sql_respuestas = 'SELECT * FROM respuestas';
     $sql_usuarios = 'SELECT username FROM usuarios';
     $sql_categorias = 'SELECT nombre, id_categoria FROM categorias';

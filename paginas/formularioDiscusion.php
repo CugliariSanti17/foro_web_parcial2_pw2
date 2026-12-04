@@ -1,9 +1,14 @@
 <?php 
+    session_start();
+    
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
+
     require_once '../conexion.php';
 
     require_once '../componentes/cargar_formulario_discusion.php';
-
-    session_start();
 
     $sql_categorias = 'SELECT id_categoria, nombre FROM categorias';
 

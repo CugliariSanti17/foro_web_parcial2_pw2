@@ -72,6 +72,7 @@
                             <option value="falta_temas">Faltan categorías o temas</option>
                             <option value="mejora_visual">Sugerencia de diseño / visual</option>
                             <option value="reporte_error">Reportar un error técnico</option>
+                            <option value="desbaneo">Desbaneo</option>
                             <option value="otro">Otras sugerencias</option>
                         </select>
                     </div>

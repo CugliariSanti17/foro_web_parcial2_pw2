@@ -7,7 +7,7 @@
         $contenido = trim($_POST['contenido']);
         $id_categoria = trim($_POST['categoria']);
 
-        $id_usuario_actual = 1; //LINEA PROVISORIA HASTA APLICAR SESSION 
+        $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 
         $errores = [];
 

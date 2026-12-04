@@ -5,6 +5,11 @@
 
     session_start();
 
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
+
     if(isset($_COOKIE['ultima_visita'])){
         $mensaje_cookie = "Tu ultima visita fue el " . $_COOKIE['ultima_visita'];
     }else{
@@ -105,7 +110,6 @@
                 <a href="./paginas/formularioTopicos.php" class="btn btn-solid btn-full">Crear tema</a>
             </div>
 
-            <!--Lista de etiquetas (prueba)-->
             <div class="card-sidebar">
                 <h3>Etiquetas Populares</h3>
                 <div class="tag-cloud">

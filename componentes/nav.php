@@ -10,15 +10,28 @@
         <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/sugerencias.php" class="nav-item">Sugerencias</a>
     </div>
 
+    
     <div class="nav-acciones user-menu">
-        <span class="saludo-usuario">Hola, <?=htmlspecialchars($_SESSION['usuario_actual']['username'])?></span>
+        <?php 
+            if(isset($_SESSION['usuario_actual'])){
+                ?>
+                <span class="saludo-usuario">Hola, <?=htmlspecialchars($_SESSION['usuario_actual']['username'])?></span>
+            <?php
+            }
+        ?>
 
         <div class="dropdown">
             <button class="btn btn-ghost">Opciones ⋮</button>
             <div class="dropdown-contenido">
                 <a href="#">Mi perfil</a>
-                <a href="#">Ver usuarios</a>
-                <a href="#">Ver temas</a>
+                <?php 
+                    if($_SESSION['usuario_actual']['rol'] == "admin"){
+                        ?>
+                        <a href="#">Ver usuarios</a>
+                        <a href="#">Ver temas</a>
+                    <?php
+                    }
+                ?>                
                 <hr>
                 <a href="#" class="logout-link">Cerrar sesion</a>
             </div>

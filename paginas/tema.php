@@ -1,6 +1,17 @@
 <?php 
+    session_start(); 
+
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
+
     require_once '../conexion.php';  
-    session_start();  
+     
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
 
     if (!isset($_GET['id']) || !is_numeric($_GET['id'])){
         die("Error: Tema no encontrado o URL inválida.");
@@ -11,7 +22,7 @@
     $sql_vistas = "UPDATE temas SET vistas = vistas + 1 WHERE id_tema = $id_tema";
     mysqli_query($conexion, $sql_vistas);
 
-    $id_usuario_actual = 1; // Variable de prueba hasta tener session 
+    $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 ?>
 
 <!DOCTYPE html>

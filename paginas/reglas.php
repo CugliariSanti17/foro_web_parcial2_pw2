@@ -1,3 +1,11 @@
+<?php 
+    session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

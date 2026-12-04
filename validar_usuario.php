@@ -16,7 +16,7 @@
             $errores['email'] = 'El formato del email es incorrecto';
         }
 
-        $sql_validar_usuarios = "SELECT id_usuario, username, email, contraseña FROM usuarios WHERE email = ?"; 
+        $sql_validar_usuarios = "SELECT id_usuario, username, email, contraseña, rol, esta_baneado FROM usuarios WHERE email = ?"; 
         $stmt = mysqli_prepare($conexion, $sql_validar_usuarios);
         mysqli_stmt_bind_param($stmt, "s", $email_ingresado);
         mysqli_stmt_execute($stmt);
@@ -29,17 +29,23 @@
             $username_usuario = $usuario['username'];
             $email_usuario = $usuario['email'];
             $contrasenia_usuario = $usuario['contraseña'];
+            $rol_usuario = $usuario['rol'];
+            $esta_baneado = $usuario['esta_baneado'];
             
             if(password_verify($contrasenia_ingresada, $contrasenia_usuario)){
 
-                $_SESSION['usuario_actual'] = [
-                    'id' => $id_usuario,
-                    'username' => $username_usuario,
-                    'email' => $email_usuario
-                ];
+                if($esta_baneado == 1){
+                    $errores['general'] = "Estas suspendido. Dirigite a la seccion de sugerencias para pedir el desbaneo."
+                }else{
+                    $_SESSION['usuario_actual'] = [
+                        'id' => $id_usuario,
+                        'username' => $username_usuario,
+                        'email' => $email_usuario
+                    ];
 
                 header("Location: index.php");
                 exit();
+                }
             }else{
                 $errores['password'] = 'Contraseña incorrecta. Intente nuevamente.';
             }
