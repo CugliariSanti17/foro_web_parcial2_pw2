@@ -35,12 +35,14 @@
             if(password_verify($contrasenia_ingresada, $contrasenia_usuario)){
 
                 if($esta_baneado == 1){
-                    $errores['general'] = "Estas suspendido. Dirigite a la seccion de sugerencias para pedir el desbaneo."
+                    $errores['general'] = "Estas suspendido. Dirigite a la seccion de sugerencias para pedir el desbaneo";
                 }else{
                     $_SESSION['usuario_actual'] = [
                         'id' => $id_usuario,
                         'username' => $username_usuario,
-                        'email' => $email_usuario
+                        'email' => $email_usuario,
+                        'rol' => $rol_usuario,
+                        'esta_baneado' => $esta_baneado
                     ];
 
                 header("Location: index.php");
