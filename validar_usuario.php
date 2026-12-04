@@ -45,8 +45,8 @@
                         'esta_baneado' => $esta_baneado
                     ];
 
-                header("Location: index.php");
-                exit();
+                    header("Location: index.php");
+                    exit();
                 }
             }else{
                 $errores['password'] = 'Contraseña incorrecta. Intente nuevamente.';

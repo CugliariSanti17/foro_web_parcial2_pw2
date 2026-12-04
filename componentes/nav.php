@@ -23,7 +23,7 @@
                     <?php 
                         if($_SESSION['usuario_actual']['rol'] == "admin"){
                             ?>
-                            <a href="#">Ver usuarios</a>
+                            <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/usuarios_dashboard.php">Ver usuarios</a>
                             <a href="#">Ver temas</a>
                         <?php
                         }

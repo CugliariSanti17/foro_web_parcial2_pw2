@@ -1,0 +1,152 @@
+.admin-contenedor {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 20px;
+    font-family: inherit;
+    color: #334155;
+}
+
+.admin-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-encabezado h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.admin-subtitulo {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.admin-contador {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.tabla-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* Permite scroll horizontal en pantallas chicas sin romper el layout */
+}
+
+.tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.tabla-usuarios thead {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-usuarios th {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.tabla-usuarios td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.tabla-usuarios tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-usuarios tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.col-usuario {
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.col-acciones {
+    white-space: nowrap;
+}
+
+/* Badges de rol y estado */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-admin {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.badge-usuario {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.badge-activo {
+    background-color: #f0fdf4;
+    color: #15803d;
+}
+
+.badge-baneado {
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+/* Botones de acción */
+.btn-accion {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-banear {
+    background-color: transparent;
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+.btn-banear:hover {
+    background-color: #fef2f2;
+    border-color: #ef4444;
+}
+
+.btn-desbanear {
+    background-color: transparent;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.btn-desbanear:hover {
+    background-color: #f0fdf4;
+    border-color: #15803d;
+}
