@@ -10,31 +10,32 @@
         <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/sugerencias.php" class="nav-item">Sugerencias</a>
     </div>
 
-    
-    <div class="nav-acciones user-menu">
-        <?php 
-            if(isset($_SESSION['usuario_actual'])){
-                ?>
-                <span class="saludo-usuario">Hola, <?=htmlspecialchars($_SESSION['usuario_actual']['username'])?></span>
-            <?php
-            }
+    <?php 
+    if(isset($_SESSION['usuario_actual'])){
         ?>
-
-        <div class="dropdown">
-            <button class="btn btn-ghost">Opciones ⋮</button>
-            <div class="dropdown-contenido">
-                <a href="#">Mi perfil</a>
-                <?php 
-                    if($_SESSION['usuario_actual']['rol'] == "admin"){
-                        ?>
-                        <a href="#">Ver usuarios</a>
-                        <a href="#">Ver temas</a>
-                    <?php
-                    }
-                ?>                
-                <hr>
-                <a href="#" class="logout-link">Cerrar sesion</a>
+        <div class="nav-acciones user-menu">
+            <span class="saludo-usuario">Hola, <?=htmlspecialchars($_SESSION['usuario_actual']['username'])?></span>
+            
+            <div class="dropdown">
+                <button class="btn btn-ghost">Opciones ⋮</button>
+                <div class="dropdown-contenido">
+                    <a href="#">Mi perfil</a>
+                    <?php 
+                        if($_SESSION['usuario_actual']['rol'] == "admin"){
+                            ?>
+                            <a href="#">Ver usuarios</a>
+                            <a href="#">Ver temas</a>
+                        <?php
+                        }
+                    ?>                
+                    <hr>
+                    <form action="/Cugliari_Santiago_2doParcial_PW2/logout.php" method="POST">
+                        <button class="logout-link" type="submit">Cerrar sesion</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
+        <?php
+    } 
+    ?>
 </nav>
