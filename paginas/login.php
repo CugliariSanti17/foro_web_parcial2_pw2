@@ -1,3 +1,7 @@
+<?php 
+    session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +27,7 @@
     <div class="container contenedor-centrado">
         <main class="form-card w-100">
             
-            <form action="../componentes/iniciar_sesion.php" method="POST" class="formulario-brutal">
+            <form action="../validar_usuario.php" method="POST" class="formulario-brutal">
                 
                 <?php 
                     if(isset($_SESSION['errores']['general'])){
@@ -64,7 +68,7 @@
                 </div>
 
                 <p class="tema-meta">
-                    ¿Todavía no tenés cuenta? <a href="./registro.php">Registrate acá</a>
+                    ¿Todavía no tenés cuenta? <a href="./signin.php">Registrate acá</a>
                 </p>
 
             </form>

@@ -1,3 +1,6 @@
+<?php 
+    session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +26,7 @@
     <div class="container contenedor-centrado">
         <main class="form-card w-100">
             
-            <form action="../componentes/procesar_registro.php" method="POST" class="formulario-brutal">
+            <form action="../registrar_usuario.php" method="POST" class="formulario-brutal">
                 
                 <?php 
                     if(isset($_SESSION['errores']['general'])){

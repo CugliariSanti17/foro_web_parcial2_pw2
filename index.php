@@ -3,6 +3,8 @@
 
     require_once './componentes/select_temas_index.php';
 
+    session_start();
+
     if(isset($_COOKIE['ultima_visita'])){
         $mensaje_cookie = "Tu ultima visita fue el " . $_COOKIE['ultima_visita'];
     }else{

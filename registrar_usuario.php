@@ -39,7 +39,7 @@
 
         $contrasenia_hasheada = password_hash($contrasenia, PASSWORD_DEFAULT);
 
-        $sql_creacion_usuarios = "INSERT INTO usuarios (username, email, contrasenia, fecha_creacion) VALUES  (?, ?, ?, NOW())";
+        $sql_creacion_usuarios = "INSERT INTO usuarios (username, email, contraseña, fecha_registro) VALUES  (?, ?, ?, NOW())";
 
         $stmt = mysqli_prepare($conexion, $sql_creacion_usuarios);
 

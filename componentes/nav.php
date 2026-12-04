@@ -11,7 +11,7 @@
     </div>
 
     <div class="nav-acciones user-menu">
-        <span class="saludo-usuario">Hola, <strong>Usuario</strong></span>
+        <span class="saludo-usuario">Hola, <?=htmlspecialchars($_SESSION['usuario_actual']['username'])?></span>
 
         <div class="dropdown">
             <button class="btn btn-ghost">Opciones ⋮</button>
