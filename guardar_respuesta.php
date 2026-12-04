@@ -6,7 +6,7 @@
         $id_tema = $_POST['id_tema'];
         $contenido = trim($_POST['contenido']);
 
-        $id_usuario = 1; // No tengo session aplicado, sino se aplicaria en esta linea
+        $id_usuario = $_SESSION['usuario_actual']['id']; 
 
         $errores = [];
 

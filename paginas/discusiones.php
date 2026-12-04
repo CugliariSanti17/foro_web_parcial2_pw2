@@ -3,6 +3,8 @@
 
     require_once '../componentes/filtrado_discusiones.php';
 
+    session_start();
+    
     $sql_respuestas = 'SELECT * FROM respuestas';
     $sql_usuarios = 'SELECT username FROM usuarios';
     $sql_categorias = 'SELECT nombre, id_categoria FROM categorias';

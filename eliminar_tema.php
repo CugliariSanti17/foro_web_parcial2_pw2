@@ -3,7 +3,7 @@
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_tema = $_POST['id_tema'];
-        $id_usuario_actual = 1; // Valor provisorio hasta aplicar SESSION
+        $id_usuario_actual = $_SESSION['usuario_actual']['id']; // Valor provisorio hasta aplicar SESSION
 
         //eliminar respuestas
         $sql_eliminar_respuesta = "DELETE FROM respuestas WHERE id_tema = ?";

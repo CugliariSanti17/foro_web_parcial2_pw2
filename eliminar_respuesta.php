@@ -6,7 +6,7 @@
         $id_respuesta = $_POST['id_respuesta'];
         $id_tema = $_POST['id_tema'];
 
-        $id_usuario_actual = 1;
+        $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 
         $sql_eliminar_respuesta = 'DELETE FROM respuestas WHERE id_respuesta = ? AND id_usuario = ?';
 

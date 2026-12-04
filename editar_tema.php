@@ -6,7 +6,7 @@
         $titulo = trim($_POST['titulo']);
         $contenido = trim($_POST['contenido']);
         $id_categoria = $_POST['categoria'];
-        $id_usuario_actual = 1; // valor de prueba hasta aplicar session
+        $id_usuario_actual = $_SESSION['usuario_actual']['id']; // valor de prueba hasta aplicar session
 
         $errores = [];
 
