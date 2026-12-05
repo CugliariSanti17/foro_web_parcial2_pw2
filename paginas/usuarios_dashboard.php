@@ -1,6 +1,9 @@
 <?php 
     session_start();
+    require_once '../conexion.php';
+    require_once '../componentes/select_usuarios.php';
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +26,7 @@
                 <h1>Gestión de usuarios</h1>
                 <p class="admin-subtitulo">Listado de cuentas registradas en la plataforma</p>
             </div>
-            <span class="admin-contador">Total: 3 usuarios</span>
+            <span class="admin-contador">Total: <?=mysqli_num_rows($usuarios)?></span>
         </div>
 
         <div class="tabla-wrapper">
@@ -40,39 +43,47 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td class="col-usuario">santi_admin</td>
-                        <td>santi@eltintero.com</td>
-                        <td><span class="badge badge-admin">Admin</span></td>
-                        <td><span class="badge badge-activo">Activo</span></td>
-                        <td class="col-fecha">12/03/2026</td>
-                        <td class="col-acciones">
-                            <button type="button" class="btn-accion btn-banear">Banear</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td class="col-usuario">ana_lectora</td>
-                        <td>ana@correo.com</td>
-                        <td><span class="badge badge-usuario">Usuario</span></td>
-                        <td><span class="badge badge-activo">Activo</span></td>
-                        <td class="col-fecha">12/03/2026</td>
-                        <td class="col-acciones">
-                            <button type="button" class="btn-accion btn-banear">Banear</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td class="col-usuario">carlos_99</td>
-                        <td>carlos99@correo.com</td>
-                        <td><span class="badge badge-usuario">Usuario</span></td>
-                        <td><span class="badge badge-baneado">Baneado</span></td>
-                        <td class="col-fecha">12/03/2026</td>
-                        <td class="col-acciones">
-                            <button type="button" class="btn-accion btn-desbanear">Desbanear</button>
-                        </td>
-                    </tr>
+                    <?php 
+                        if(isset($usuarios)){
+                            if(mysqli_num_rows($usuarios) > 0){
+                                while($resultado_usuarios = mysqli_fetch_assoc($usuarios)){
+                                    ?>
+                                    <tr>
+                                        <td><?=htmlspecialchars($resultado_usuarios['id_usuario'])?></td>
+                                        <td class="col-usuario"><?=htmlspecialchars($resultado_usuarios['username'])?></td>
+                                        <td><?=htmlspecialchars($resultado_usuarios['email'])?></td>
+                                        <td><span class="badge badge-admin"><?=htmlspecialchars(ucfirst($resultado_usuarios['rol']))?></span></td>
+                                        <?php 
+                                            if($resultado_usuarios['esta_baneado'] == 0){
+                                            ?>
+                                                <td><span class="badge badge-activo">Activo</span></td>
+                                                <?php
+                                            }else{
+                                                ?>
+                                                <td><span class="badge badge-baneado">Baneado</span></td>
+                                            <?php
+                                            }
+                                        ?>
+                                        <td class="col-fecha"><?=htmlspecialchars($resultado_usuarios['fecha_registro'])?></td>
+                                        <td class="col-acciones">
+                                            <?php 
+                                                if($resultado_usuarios['esta_baneado'] == 0){
+                                                ?>
+                                                    <button type="button" class="btn-accion btn-banear">Banear</button>
+                                                <?php
+                                                }else{
+                                                ?>
+                                                    <button type="button" class="btn-accion btn-desbanear">Desbanear</button>
+                                                <?php
+                                                }
+                                            ?>
+                                        </td>
+                                    </tr>
+                                <?php
+                                }
+                            }
+                        }
+                    ?>
                 </tbody>
             </table>
         </div>
