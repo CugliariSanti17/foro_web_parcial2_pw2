@@ -1,12 +1,14 @@
 <?php 
     session_start();
+
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
+        header("Location: ./login.php"); 
+        exit();
+    }
+    
     require_once '../conexion.php';
     require_once '../componentes/select_usuarios.php';
 
-    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
-        header("Location: paginas/login.php"); 
-        exit();
-    }
 ?>
 
 <!DOCTYPE html>
@@ -76,26 +78,22 @@
                                         ?>
                                         <td class="col-fecha"><?=htmlspecialchars($resultado_usuarios['fecha_registro'])?></td>
                                         <td class="col-acciones">
-                                            <?php 
-                                                if($resultado_usuarios['esta_baneado'] == 0){
-                                                ?>
-                                                    <form action="../banear_desbanear_usuario.php" method="POST">
-                                                        <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                            <form action="../banear_desbanear_usuario.php" method="POST">
+                                                <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                                <?php 
+                                                    if($resultado_usuarios['esta_baneado'] == 0){
+                                                    ?>
                                                         <button type="submit" class="btn-accion btn-banear">Banear</button>
-                                                    </form>
-                                                   
-                                                <?php
-                                                }else{
-                                                ?>
-                                                    <form action="../banear_desbanear_usuario.php" method="POST">
-                                                         <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                                    <?php
+                                                    }else{
+                                                    ?>
                                                         <button type="submit" class="btn-accion btn-desbanear">Desbanear</button>
-                                                    </form>
-                                                <?php
-                                                }
-                                            ?>
+                                                    <?php
+                                                    }
+                                                ?>
+                                            </form>
 
-                                            <form action="../cambiar_rol_usuario.php" method="POST">
+                                            <form action="../dar_quitar_admin.php" method="POST">
                                                 <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
                                                 <?php 
                                                 if($resultado_usuarios['rol'] == 'admin'){
@@ -111,15 +109,22 @@
                                             </form>
                                         </td>
                                     </tr>
+                                    <?php 
+                                        if(isset($_SESSION['errores']['id'])){
+                                            ?>
+                                                <p class="msj-error"><?=$_SESSION['errores']['id']?></p>
+                                            <?php
+                                        }
+                                    ?>
                                 <?php
                                 }
+                            }else {
+                                ?>
+                                <tr>
+                                    <td colspan="7">No se encontraron usuarios.</td>
+                                </tr>
+                                <?php
                             }
-                        }else {
-                            ?>
-                            <tr>
-                                <td colspan="7">No se encontraron usuarios.</td>
-                            </tr>
-                            <?php
                         }
                     ?>
                 </tbody>

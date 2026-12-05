@@ -8,11 +8,17 @@
         $errores = [];
 
         if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
-            die("Acceso denegado,")
+            die("Acceso denegado");
         }
 
-        if($id_usuario == $_SESSION['usuario_actual']['id_usuario']){
+        if($id_usuario == $_SESSION['usuario_actual']['id']){
             $errores['id'] = "No podes banearte a vos mismo";
+        }
+
+        if(count($errores) > 0){
+            $_SESSION['errores'] = $errores;
+            header("Location: paginas/usuarios_dashboard.php");
+            exit();
         }
 
         $sql_banear_desbanear = "UPDATE usuarios set esta_baneado = IF(esta_baneado = 1, 0, 1) WHERE id_usuario = ?";
