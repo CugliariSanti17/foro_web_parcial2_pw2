@@ -69,7 +69,11 @@
                                             <?php 
                                                 if($resultado_usuarios['esta_baneado'] == 0){
                                                 ?>
-                                                    <button type="button" class="btn-accion btn-banear">Banear</button>
+                                                    <form action="" method="POST">
+                                                        <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                                        <button type="button" class="btn-accion btn-banear">Banear</button>
+                                                    </form>
+                                                   
                                                 <?php
                                                 }else{
                                                 ?>
