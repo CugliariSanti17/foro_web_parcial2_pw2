@@ -1,0 +1,178 @@
+.perfil-contenedor {
+    max-width: 800px;
+    margin: 2.5rem auto 4rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.perfil-card {
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    box-shadow: 6px 6px 0 #111111;
+    padding: 1.5rem 1.75rem;
+}
+
+.perfil-resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.perfil-identidad {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.perfil-avatar {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    background-color: #ffe600;
+    color: #111111;
+    border: 3px solid #111111;
+    box-shadow: 4px 4px 0 #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    user-select: none;
+}
+
+.perfil-nombre {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1.2;
+}
+
+.perfil-email {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: #444444;
+    word-break: break-word;
+}
+
+.perfil-resumen .badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0 #111111;
+}
+
+.badge-admin {
+    background-color: #ff5e5b;
+    color: #111111;
+}
+
+.badge-usuario {
+    background-color: #e8e8e8;
+    color: #111111;
+}
+
+.perfil-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    box-shadow: 5px 5px 0 #111111;
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.stat-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #111111;
+}
+
+.stat-numero {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555555;
+}
+
+.perfil-contenedor .w-100 {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.perfil-seccion-titulo {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.65rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 3px solid #111111;
+}
+
+.formulario-brutal input:disabled {
+    background-color: #efefef;
+    color: #666666;
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.campo-ayuda {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.msj-exito {
+    background-color: #b8f2c2;
+    color: #0e3b18;
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0 #111111;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .perfil-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-resumen {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .perfil-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 1.6rem;
+    }
+}

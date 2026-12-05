@@ -134,6 +134,8 @@
 
     <?php 
         require_once '../componentes/footer.php';
+
+        unset($_SESSION['errores']);
     ?> 
 </body>
 </html>

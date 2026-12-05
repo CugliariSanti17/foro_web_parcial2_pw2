@@ -16,7 +16,7 @@
             $errores['email'] = 'El formato del email es incorrecto';
         }
 
-        $sql_validar_usuarios = "SELECT id_usuario, username, email, contraseña, rol, esta_baneado FROM usuarios WHERE email = ?"; 
+        $sql_validar_usuarios = "SELECT id_usuario, username, email, contraseña, rol, esta_baneado, fecha_registro FROM usuarios WHERE email = ?"; 
         $stmt = mysqli_prepare($conexion, $sql_validar_usuarios);
         mysqli_stmt_bind_param($stmt, "s", $email_ingresado);
         mysqli_stmt_execute($stmt);
@@ -31,6 +31,7 @@
             $contrasenia_usuario = $usuario['contraseña'];
             $rol_usuario = $usuario['rol'];
             $esta_baneado = $usuario['esta_baneado'];
+            $fecha_registro = $usuario['fecha_registro'];
             
             if(password_verify($contrasenia_ingresada, $contrasenia_usuario)){
 
@@ -42,7 +43,8 @@
                         'username' => $username_usuario,
                         'email' => $email_usuario,
                         'rol' => $rol_usuario,
-                        'esta_baneado' => $esta_baneado
+                        'esta_baneado' => $esta_baneado,
+                        'fecha_registro' => $fecha_registro
                     ];
 
                     header("Location: index.php");

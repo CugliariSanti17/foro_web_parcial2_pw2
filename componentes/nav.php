@@ -19,12 +19,12 @@
             <div class="dropdown">
                 <button class="btn btn-ghost">Opciones ⋮</button>
                 <div class="dropdown-contenido">
-                    <a href="#">Mi perfil</a>
+                    <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/miPerfil.php">Mi perfil</a>
                     <?php 
                         if($_SESSION['usuario_actual']['rol'] == "admin"){
                             ?>
                             <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/usuarios_dashboard.php">Ver usuarios</a>
-                            <a href="#">Ver temas</a>
+                            <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/">Ver temas</a>
                         <?php
                         }
                     ?>                
