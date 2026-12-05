@@ -2,6 +2,11 @@
     session_start();
     require_once '../conexion.php';
     require_once '../componentes/select_usuarios.php';
+
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
+        header("Location: paginas/login.php"); 
+        exit();
+    }
 ?>
 
 <!DOCTYPE html>
@@ -28,6 +33,11 @@
             </div>
             <span class="admin-contador">Total: <?=mysqli_num_rows($usuarios)?></span>
         </div>
+
+        <form action="../componentes/select_usuarios.php" method="GET" class="admin-buscador">
+            <input type="text" name="busqueda" placeholder="Buscar por usuario o email..." value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
+            <button type="submit" class="btn btn-solid">Buscar</button>
+        </form>
 
         <div class="tabla-wrapper">
             <table class="tabla-usuarios">
@@ -69,23 +79,47 @@
                                             <?php 
                                                 if($resultado_usuarios['esta_baneado'] == 0){
                                                 ?>
-                                                    <form action="" method="POST">
+                                                    <form action="../banear_desbanear_usuario.php" method="POST">
                                                         <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
-                                                        <button type="button" class="btn-accion btn-banear">Banear</button>
+                                                        <button type="submit" class="btn-accion btn-banear">Banear</button>
                                                     </form>
                                                    
                                                 <?php
                                                 }else{
                                                 ?>
-                                                    <button type="button" class="btn-accion btn-desbanear">Desbanear</button>
+                                                    <form action="../banear_desbanear_usuario.php" method="POST">
+                                                         <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                                        <button type="submit" class="btn-accion btn-desbanear">Desbanear</button>
+                                                    </form>
                                                 <?php
                                                 }
                                             ?>
+
+                                            <form action="../cambiar_rol_usuario.php" method="POST">
+                                                <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">
+                                                <?php 
+                                                if($resultado_usuarios['rol'] == 'admin'){
+                                                    ?>
+                                                    <button type="submit" class="btn-accion btn-quitar-admin">Quitar admin</button>
+                                                <?php
+                                                }else{
+                                                ?>
+                                                    <button type="submit" class="btn-accion btn-hacer-admin">Hacer admin</button>
+                                                <?php
+                                                }
+                                                ?>                                       
+                                            </form>
                                         </td>
                                     </tr>
                                 <?php
                                 }
                             }
+                        }else {
+                            ?>
+                            <tr>
+                                <td colspan="7">No se encontraron usuarios.</td>
+                            </tr>
+                            <?php
                         }
                     ?>
                 </tbody>

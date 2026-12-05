@@ -43,7 +43,7 @@
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.05);
-    overflow-x: auto; /* Permite scroll horizontal en pantallas chicas sin romper el layout */
+    overflow-x: auto; 
 }
 
 .tabla-usuarios {
@@ -89,7 +89,6 @@
     white-space: nowrap;
 }
 
-/* Badges de rol y estado */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -118,7 +117,6 @@
     color: #ef4444;
 }
 
-/* Botones de acción */
 .btn-accion {
     padding: 6px 12px;
     border-radius: 6px;
@@ -149,4 +147,101 @@
 .btn-desbanear:hover {
     background-color: #f0fdf4;
     border-color: #15803d;
+}
+
+.admin-buscador {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.admin-buscador input[type="text"] {
+    flex: 1;
+    min-width: 240px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #fff;
+    color: #111;
+    border: 2px solid #111;
+    box-shadow: 3px 3px 0 #111;
+    outline: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.admin-buscador input[type="text"]:focus {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #111;
+}
+
+.admin-buscador a.btn-accion {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background-color: #f3f3f3;
+    color: #111;
+    padding: 0 14px;
+}
+
+.col-acciones {
+    white-space: nowrap;
+}
+
+.col-acciones form {
+    display: inline-block;
+    margin: 0 6px 0 0;
+}
+
+.col-acciones form:last-child {
+    margin-right: 0;
+}
+
+.btn-hacer-admin {
+    background-color: #ffd166;
+    color: #111;
+    border: 2px solid #111;
+    box-shadow: 2px 2px 0 #111;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-hacer-admin:hover {
+    background-color: #ffc233;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #111;
+}
+
+.btn-hacer-admin:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.btn-quitar-admin {
+    background-color: #e5e5e5;
+    color: #111;
+    border: 2px solid #111;
+    box-shadow: 2px 2px 0 #111;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-quitar-admin:hover {
+    background-color: #d4d4d4;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #111;
+}
+
+.btn-quitar-admin:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.badge-usuario {
+    background-color: #f3f3f3;
+    color: #111;
+    border: 2px solid #111;
 }
