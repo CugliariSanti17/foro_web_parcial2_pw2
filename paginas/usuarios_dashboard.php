@@ -34,7 +34,7 @@
             <span class="admin-contador">Total: <?=mysqli_num_rows($usuarios)?></span>
         </div>
 
-        <form action="../componentes/select_usuarios.php" method="GET" class="admin-buscador">
+        <form action="" method="GET" class="admin-buscador">
             <input type="text" name="busqueda" placeholder="Buscar por usuario o email..." value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
             <button type="submit" class="btn btn-solid">Buscar</button>
         </form>
