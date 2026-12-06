@@ -3,17 +3,18 @@
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_tema = $_POST['id_tema'];
-        $id_usuario_actual = $_SESSION['usuario_actual']['id']; // Valor provisorio hasta aplicar SESSION
+        $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 
         //eliminar respuestas
         $sql_eliminar_respuesta = "DELETE FROM respuestas WHERE id_tema = ?";
         $stmt_respuestas = mysqli_prepare($conexion, $sql_eliminar_respuesta);
         
-        
         if($stmt_respuestas){
             mysqli_stmt_bind_param($stmt_respuestas, 'i', $id_tema);
             mysqli_stmt_execute($stmt_respuestas);
             mysqli_stmt_close($stmt_respuestas);
+        }else{
+            die("Error al preparar la consulta");
         }
 
         //eliminar tema

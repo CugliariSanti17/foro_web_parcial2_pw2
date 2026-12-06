@@ -6,7 +6,7 @@
 
     if(!isset($_SESSION['usuario_actual'])){
             die("Acceso denegado");
-        }
+    }
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $username = trim($_POST['username']);
