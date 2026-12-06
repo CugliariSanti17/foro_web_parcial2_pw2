@@ -7,6 +7,8 @@
     }
 
     require_once '../conexion.php';
+    
+    require_once '../componentes/select_temas_comentarios_usuario.php';
 ?>
 
 <!DOCTYPE html>
@@ -50,12 +52,12 @@
 
         <section class="perfil-stats">
             <article class="stat-card">
-                <span class="stat-numero">0</span>
+                <span class="stat-numero"><?=$total_temas?></span>
                 <span class="stat-label">Temas creados</span>
             </article>
 
             <article class="stat-card">
-                <span class="stat-numero">0</span>
+                <span class="stat-numero"><?=$total_comentarios?></span>
                 <span class="stat-label">Comentarios</span>
             </article>
 
