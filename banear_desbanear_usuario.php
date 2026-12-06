@@ -3,13 +3,14 @@
     session_start();
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $id_usuario = (int) $_POST['id_usuario'];
-
-        $errores = [];
 
         if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
             die("Acceso denegado");
         }
+
+        $id_usuario = (int) $_POST['id_usuario'];
+
+        $errores = [];
 
         if($id_usuario == $_SESSION['usuario_actual']['id']){
             $errores['id'] = "No podes banearte a vos mismo";

@@ -112,7 +112,7 @@
             </form>
         </section>
 
-        <section class="form-card w-100">
+        <section class="form-card w-100" id="formContrasenia">
             <h2 class="perfil-seccion-titulo">Cambiar contraseña</h2>
 
             <form action="../actualizar_contrasenia.php" method="POST" class="formulario-brutal">
@@ -131,7 +131,7 @@
                         <p class="msj-exito"><?= $_SESSION['exito_password']?></p>
                         <?php
                     }
-                    ?>
+                ?>
 
                 <div class="form-group">
                     <label for="password_actual">Contraseña actual</label>
@@ -184,8 +184,10 @@
         include_once '../componentes/footer.php';
 
         unset($_SESSION['errores']);
+        unset($_SESSION['errores_password']);
         unset($_SESSION['datos']);
         unset($_SESSION['exito']);
+        unset($_SESSION['exito_password']);
     ?>
 </body>
 </html>
