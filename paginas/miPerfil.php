@@ -79,9 +79,9 @@
                  ?>
 
                 <?php 
-                    if(isset($_SESSION['errores']['exito'])){
+                    if(isset($_SESSION['exito'])){
                     ?>
-                        <p class="msj-exito"><?= $_SESSION['errores']['exito'] ?></p>
+                        <p class="msj-exito"><?= $_SESSION['exito'] ?></p>
                     <?php
                     }
                  ?>
