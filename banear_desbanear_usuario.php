@@ -10,14 +10,14 @@
 
         $id_usuario = (int) $_POST['id_usuario'];
 
-        $errores = [];
+        $errores_baneo = [];
 
         if($id_usuario == $_SESSION['usuario_actual']['id']){
-            $errores['id'] = "No podes banearte a vos mismo";
+            $errores_baneo['id'] = "No podes banearte a vos mismo";
         }
 
-        if(count($errores) > 0){
-            $_SESSION['errores'] = $errores;
+        if(count($errores_baneo) > 0){
+            $_SESSION['errores_baneo'] = $errores_baneo;
             header("Location: paginas/usuarios_dashboard.php");
             exit();
         }

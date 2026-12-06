@@ -110,9 +110,16 @@
                                         </td>
                                     </tr>
                                     <?php 
-                                        if(isset($_SESSION['errores']['id'])){
+                                        if(isset($_SESSION['errores_baneo']['id'])){
                                             ?>
-                                                <p class="msj-error"><?=$_SESSION['errores']['id']?></p>
+                                                <p class="msj-error"><?=$_SESSION['errores_baneo']['id']?></p>
+                                            <?php
+                                        }
+                                    ?>
+                                    <?php 
+                                        if(isset($_SESSION['errores_admin']['id'])){
+                                            ?>
+                                                <p class="msj-error"><?=$_SESSION['errores_admin']['id']?></p>
                                             <?php
                                         }
                                     ?>
@@ -135,7 +142,8 @@
     <?php 
         require_once '../componentes/footer.php';
 
-        unset($_SESSION['errores']);
+        unset($_SESSION['errores_baneo']);
+        unset($_SESSION['errores_admin']);
     ?> 
 </body>
 </html>

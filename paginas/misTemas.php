@@ -29,7 +29,7 @@
     <section class="mis-temas-section">
         <div class="mis-temas-header">
             <h2>Mis temas creados</h2>
-            <a href="./formularioTopicos.php" class="btn-agregar">+ Agregar</a>
+            <a href="./formularioDiscusion.php" class="btn-agregar">+ Agregar</a>
         </div>
         
         <form action="" method="GET" class="buscador-temas">

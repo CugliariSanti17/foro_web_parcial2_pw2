@@ -5,17 +5,18 @@
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_usuario = (int) $_POST['id_usuario'];
 
-        $errores = [];
+        $errores_admin = [];
+
         if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
             die("Acceso denegado");
         }
 
          if($id_usuario == $_SESSION['usuario_actual']['id']){
-            $errores['id'] = "No podes sacarte el admin a vos mismo";
+            $errores_admin['id'] = "No podes sacarte el admin a vos mismo";
         }
 
-        if(count($errores) > 0){
-            $_SESSION['errores'] = $errores;
+        if(count($errores_admin) > 0){
+            $_SESSION['errores_admin'] = $errores_admin;
             header("Location: paginas/usuarios_dashboard.php");
             exit();
         }
