@@ -26,6 +26,36 @@
             $errores['general'] = "Las contraseñas deben coincidir";
         }
 
+        $sql_verificar_username = "SELECT id_usuario from usuarios where username = ? LIMIT 1";
+        $stmt_verificar_username = mysqli_prepare($conexion, $sql_verificar_username);
+
+         if($stmt_verificar_username) {
+            mysqli_stmt_bind_param($stmt_verificar_username, 's', $username);
+            mysqli_stmt_execute($stmt_verificar_username);
+            $resultado_usuarios = mysqli_stmt_get_result($stmt_verificar_username);
+            mysqli_stmt_close($stmt_verificar_username);
+
+            if (mysqli_num_rows($resultado_usuarios) > 0) {
+                $errores['username'] = "Ese username ya está registrado.";
+            }
+        }
+
+        $sql_verificar_email = "SELECT id_usuario FROM usuarios WHERE email = ? LIMIT 1";
+        $stmt_verificar_email = mysqli_prepare($conexion, $sql_verificar_email);
+
+        if ($stmt_verificar_email) {
+            mysqli_stmt_bind_param($stmt_verificar_email, 's', $email);
+            mysqli_stmt_execute($stmt_verificar_email);
+            $resultado_emails = mysqli_stmt_get_result($stmt_verificar_email);
+            mysqli_stmt_close($stmt_verificar_email);
+
+            if (mysqli_num_rows($resultado_emails) > 0) {
+                $errores['email'] = "Ese correo electrónico ya está registrado.";
+            }
+        }
+
+
+
         if(count($errores) > 0){
             $_SESSION['errores'] = $errores;
             $_SESSION['datos'] = [
