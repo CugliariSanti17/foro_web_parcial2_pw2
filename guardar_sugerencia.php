@@ -6,7 +6,7 @@
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $nombre = trim($_POST['nombre']);
         $apellido = trim($_POST['apellido']);
-        $email = trim($_POST['email']);
+        $email = strtolower(trim($_POST['email']));
         $motivo_sugerencia = trim($_POST['motivo']);
         $mensaje = trim($_POST['mensaje']);
 
