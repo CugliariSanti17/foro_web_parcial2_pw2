@@ -36,7 +36,7 @@
             if(password_verify($contrasenia_ingresada, $contrasenia_usuario)){
 
                 if($esta_baneado == 1){
-                    $errores['general'] = "Estas suspendido. Dirigite a la seccion de sugerencias para pedir el desbaneo";
+                    $errores['general'] = "Estas suspendido. Dirigite a la sección de sugerencias para pedir el desbaneo";
                 }else{
                     $_SESSION['usuario_actual'] = [
                         'id' => $id_usuario,

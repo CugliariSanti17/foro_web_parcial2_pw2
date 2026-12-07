@@ -36,6 +36,21 @@
             <span class="admin-contador">Total: <?=mysqli_num_rows($usuarios)?></span>
         </div>
 
+        <?php 
+            if(isset($_SESSION['errores_baneo']['id'])){
+                ?>
+                <p class="msj-error"><?=$_SESSION['errores_baneo']['id']?></p>
+                <?php
+            }
+        ?>
+        <?php 
+            if(isset($_SESSION['errores_admin']['id'])){
+                ?>
+                <p class="msj-error"><?=$_SESSION['errores_admin']['id']?></p>
+                <?php
+            }
+        ?>
+
         <form action="" method="GET" class="admin-buscador">
             <input type="text" name="busqueda" placeholder="Buscar por usuario o email..." value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
             <button type="submit" class="btn btn-solid">Buscar</button>
@@ -109,21 +124,7 @@
                                             </form>
                                         </td>
                                     </tr>
-                                    <?php 
-                                        if(isset($_SESSION['errores_baneo']['id'])){
-                                            ?>
-                                                <p class="msj-error"><?=$_SESSION['errores_baneo']['id']?></p>
-                                            <?php
-                                        }
-                                    ?>
-                                    <?php 
-                                        if(isset($_SESSION['errores_admin']['id'])){
-                                            ?>
-                                                <p class="msj-error"><?=$_SESSION['errores_admin']['id']?></p>
-                                            <?php
-                                        }
-                                    ?>
-                                <?php
+                                    <?php
                                 }
                             }else {
                                 ?>

@@ -1,7 +1,7 @@
 <?php 
     session_start();
 
-    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual'] != 'admin'){
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
         header("Location: index.php");
         exit();
     }
