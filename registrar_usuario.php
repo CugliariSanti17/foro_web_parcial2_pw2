@@ -4,7 +4,7 @@
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $username = trim($_POST['username']);
-        $email = trim($_POST['email']);
+        $email = strtolower(trim($_POST['email']));
         $contrasenia = trim($_POST['password']);
         $confirmar_contrasenia = trim($_POST['confirmar_password']);
 

@@ -9,6 +9,31 @@
     require_once '../conexion.php';
     
     require_once '../componentes/select_temas_comentarios_usuario.php';
+
+    $colores = [
+        '#fff3b0',
+        '#fef08a', 
+        '#fde68a', 
+        '#f3f0e6', 
+        '#ffd6a5', 
+        '#fed7aa', 
+        '#fecaca', 
+        '#ffadad', 
+        '#fbcfe8',
+        '#fecdd3',
+        '#e4c1f9', 
+        '#ddd6fe', 
+        '#e9d5ff', 
+        '#d8e2ff', 
+        '#bfdbfe',
+        '#bae6fd', 
+        '#a5f3fc',
+        '#caffbf', 
+        '#bbf7d0',
+        '#d9f99d',
+    ];
+
+    $color_fondo = $colores[array_rand($colores)];
 ?>
 
 <!DOCTYPE html>
@@ -37,7 +62,7 @@
 
         <section class="perfil-card perfil-resumen">
             <div class="perfil-identidad">
-                <div class="perfil-avatar">
+                <div class="perfil-avatar" style="background-color: <?= $color_fondo ?>;">
                     <?= strtoupper(substr($_SESSION['usuario_actual']['username'], 0, 1)) ?>
                 </div>
                 <div>

@@ -18,6 +18,31 @@
     mysqli_query($conexion, $sql_vistas);
 
     $id_usuario_actual = $_SESSION['usuario_actual']['id'];
+
+    $colores = [
+        '#fff3b0',
+        '#fef08a', 
+        '#fde68a', 
+        '#f3f0e6', 
+        '#ffd6a5', 
+        '#fed7aa', 
+        '#fecaca', 
+        '#ffadad', 
+        '#fbcfe8',
+        '#fecdd3',
+        '#e4c1f9', 
+        '#ddd6fe', 
+        '#e9d5ff', 
+        '#d8e2ff', 
+        '#bfdbfe',
+        '#bae6fd', 
+        '#a5f3fc',
+        '#caffbf', 
+        '#bbf7d0',
+        '#d9f99d',
+    ];
+
+    $color_fondo = $colores[array_rand($colores)];
 ?>
 
 <!DOCTYPE html>
@@ -50,7 +75,9 @@
                         <?=htmlspecialchars($tema['titulo'])?>
                     </h1>
                     <div class="tema-autor-meta">
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="avatar">
+                        <div class="perfil-avatar" style="background-color: <?= $color_fondo ?>;">
+                            <?= strtoupper(substr($tema['username'], 0, 1)) ?>
+                        </div>
                         <div class="meta-info">
                             <strong>
                                 <?=htmlspecialchars($tema['username'])?>
@@ -90,7 +117,7 @@
                     <?php
                     } 
                     
-                    if($tema['id_usuario'] == $id_usuario_actual){
+                    if($tema['id_usuario'] == $id_usuario_actual || $_SESSION['usuario_actual']['rol'] == 'admin'){
                         ?>
                         <form action="../eliminar_tema.php" class="tema-acciones" method="POST">
                             <input type="hidden" name="id_tema" value="<?=$tema['id_tema']?>">

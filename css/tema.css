@@ -33,12 +33,21 @@
     border-bottom: 2px dashed #ddd;
 }
 
-.avatar {
+.perfil-avatar {
     width: 45px;
     height: 45px;
-    border-radius: 50%;
-    border: 2px solid #1a1a1a;
-    background-color: #ffe66d;
+    flex-shrink: 0;
+    background-color: #ffe600;
+    color: #111111;
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0 #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    user-select: none;
 }
 
 .meta-info {

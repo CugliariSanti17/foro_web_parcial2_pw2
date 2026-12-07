@@ -103,12 +103,18 @@
                 <a href="./paginas/formularioDiscusion.php" class="btn btn-solid btn-full">Empezar una discusión nueva</a>
             </div>
 
-            <div class="card-sidebar">
-                <h3>Crear nuevo tema</h3>
-                <p>Función unicamente disponible para administradores</p>
-                <a href="./paginas/formularioTopicos.php" class="btn btn-solid btn-full">Crear tema</a>
-            </div>
-
+            <?php 
+                if($_SESSION['usuario_actual']['rol'] == 'admin'){
+                ?>
+                <div class="card-sidebar">
+                    <h3>Crear nueva categoria</h3>
+                    <p>Función unicamente disponible para administradores</p>
+                    <a href="./paginas/formularioTopicos.php" class="btn btn-solid btn-full">Crear categoria</a>
+                </div>
+                <?php
+                }
+            ?>
+        
             <div class="card-sidebar">
                 <h3>Etiquetas Populares</h3>
                 <div class="tag-cloud">

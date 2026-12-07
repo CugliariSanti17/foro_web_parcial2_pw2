@@ -3,7 +3,7 @@
     session_start();
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $email_ingresado = trim($_POST['email']);
+        $email_ingresado = strtolower(trim($_POST['email']));
         $contrasenia_ingresada = trim($_POST['password']);
 
         $errores = [];
