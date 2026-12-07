@@ -47,13 +47,13 @@
             mysqli_stmt_bind_param($stmt, 'sss', $username, $email, $contrasenia_hasheada);
 
             if(mysqli_stmt_execute($stmt)){
+                mysqli_stmt_close($stmt);
                 header("Location: paginas/login.php");
                 exit();
             }else{
+                mysqli_stmt_close($stmt);
                 die("Error al crear el usuario");
             }
-
-            mysqli_stmt_close($stmt);
         }else{
             die("Error al ejecutar la consulta");
         }

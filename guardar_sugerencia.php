@@ -1,6 +1,12 @@
 <?php 
-    require_once './conexion.php';
     session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $nombre = trim($_POST['nombre']);
@@ -38,13 +44,13 @@
             mysqli_stmt_bind_param($stmt_sugerencia, "sssss" ,$nombre, $apellido, $email, $motivo_sugerencia, $mensaje);
 
             if(mysqli_stmt_execute($stmt_sugerencia)){
+                mysqli_stmt_close($stmt_sugerencia);
                 header("Location: paginas/confirmacion_sugerencia.php");
                 exit();
             }else{
+                mysqli_stmt_close($stmt_sugerencia);
                 die("Error al guardar la sugerencia");
             }
-
-             mysqli_stmt_close($stmt_sugerencia);
         }else{
             die("Error preparando la consulta SQL");
         }

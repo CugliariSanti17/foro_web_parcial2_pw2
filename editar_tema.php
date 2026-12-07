@@ -1,12 +1,19 @@
 <?php 
+    session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
     require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $id_tema = $_POST['id_tema'];
+        $id_tema = (int) $_POST['id_tema'];
         $titulo = trim($_POST['titulo']);
         $contenido = trim($_POST['contenido']);
-        $id_categoria = $_POST['categoria'];
-        $id_usuario_actual = $_SESSION['usuario_actual']['id']; // valor de prueba hasta aplicar session
+        $id_categoria = (int) $_POST['categoria'];
+        $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
 
         $errores = [];
 
@@ -50,6 +57,8 @@
             if($tiempo_creacion < $tiempo_limite){
                 die("El tiempo límite para editar este tema ha expirado.");
             }
+
+            mysqli_stmt_close($stmt_verificar);
         }
 
         $sql_actualizar_tema = "UPDATE temas SET titulo = ?, contenido = ?, id_categoria = ? WHERE id_tema = ? AND id_usuario = ?";
@@ -59,13 +68,13 @@
             mysqli_stmt_bind_param($stmt_actualizar_tema, 'ssiii', $titulo, $contenido, $id_categoria, $id_tema, $id_usuario_actual);
 
             if(mysqli_stmt_execute($stmt_actualizar_tema)){
+                mysqli_stmt_close($stmt_update);
                 header("Location: paginas/tema.php?id=" . $id_tema);
                 exit();
             }else{
+            mysqli_stmt_close($stmt_update);
                 die("Error al actualizar el tema");
             }
-
-            mysqli_stmt_close($stmt_update);
         }else{
             die("Error preparando la consulta");
         }

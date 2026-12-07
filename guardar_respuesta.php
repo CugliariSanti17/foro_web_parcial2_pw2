@@ -1,12 +1,18 @@
 <?php 
-    include_once './conexion.php';
     session_start();
 
+    if(!isset($_SESSION['usuario_actual'])){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
+
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $id_tema = $_POST['id_tema'];
+        $id_tema = (int) $_POST['id_tema'];
         $contenido = trim($_POST['contenido']);
 
-        $id_usuario = $_SESSION['usuario_actual']['id']; 
+        $id_usuario = (int) $_SESSION['usuario_actual']['id']; 
 
         $errores = [];
 

@@ -66,7 +66,6 @@
             header("Location: paginas/login.php"); 
             exit();
         }
-       
     }else{
         die("Acceso denegado.");
     }

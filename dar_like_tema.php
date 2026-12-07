@@ -1,4 +1,11 @@
 <?php 
+    session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
     require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
@@ -7,7 +14,7 @@
             die("Error: No se recibió el id del tema.");
         }
 
-        $id_tema = $_POST['id_tema'];
+        $id_tema = (int) $_POST['id_tema'];
 
         $sql_likes = "UPDATE temas SET likes = likes + 1 WHERE id_tema = ?";
         
@@ -17,13 +24,13 @@
             mysqli_stmt_bind_param($stmt, 'i', $id_tema);
 
             if(mysqli_stmt_execute($stmt)){
+                mysqli_stmt_close($stmt);
                 header("Location: paginas/tema.php?id=" . $id_tema);
                 exit();
             }else{
+                mysqli_stmt_close($stmt);
                 die("Error al dar like");
             }
-
-            mysqli_stmt_close($stmt);
         }else{
             die("Error preparando la consulta");
         }

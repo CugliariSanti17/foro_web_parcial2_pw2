@@ -1,12 +1,17 @@
 <?php 
-    require_once './conexion.php';
-
     session_start();
+
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual'] != 'admin'){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $nombre = trim($_POST['nombre_categoria']);
         $descripcion = trim($_POST['descripcion_categoria']);
-        $color_etiqueta = $_POST['color_etiqueta'];
+        $color_etiqueta = trim($_POST['color_etiqueta']);
 
         $errores = [];
 
@@ -37,13 +42,13 @@
             mysqli_stmt_bind_param($stmt, 'sss', $nombre, $descripcion, $color_etiqueta);
             
             if(mysqli_stmt_execute($stmt)){
-                header("Location: index.php");
+                mysqli_stmt_close($stmt);
+                header("Location: ./paginas/topicos_dashboard.php");
                 exit();
             }else{
+                mysqli_stmt_close($stmt);
                 die("Error al crear una nueva categoria");
-            }
-
-            mysqli_stmt_close($stmt);
+            }   
         }else{
             die("Error al ejecutar la consulta");
         }

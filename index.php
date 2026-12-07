@@ -1,14 +1,13 @@
 <?php 
-    require_once './conexion.php';
-
-    require_once './componentes/select_temas_index.php';
-
     session_start();
 
     if(!isset($_SESSION['usuario_actual'])){
         header("Location: paginas/login.php"); 
         exit();
     }
+
+    require_once './conexion.php';
+    require_once './componentes/select_temas_index.php';
 
     if(isset($_COOKIE['ultima_visita'])){
         $mensaje_cookie = "Tu ultima visita fue el " . $_COOKIE['ultima_visita'];

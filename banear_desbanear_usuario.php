@@ -1,12 +1,14 @@
 <?php 
-    require_once './conexion.php';
     session_start();
 
-    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual'] != 'admin'){
+        die("Acceso denegado");
+    }
 
-        if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
-            die("Acceso denegado");
-        }
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
+    
+    if($_SERVER['REQUEST_METHOD'] == 'POST'){
 
         $id_usuario = (int) $_POST['id_usuario'];
 

@@ -1,13 +1,13 @@
 <?php 
     session_start();
-    require_once './conexion.php';
-    
-    require_once './componentes/verificar_baneo.php';
 
     if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
         die("Acceso denegado");
     }
 
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
+        
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_categoria = (int) $_POST['id_categoria'];
 

@@ -1,6 +1,12 @@
 <?php 
-    require_once './conexion.php';
     session_start();
+
+    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual'] != 'admin'){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_usuario = (int) $_POST['id_usuario'];
@@ -28,13 +34,13 @@
             mysqli_stmt_bind_param($stmt, 'i', $id_usuario);
 
             if(mysqli_stmt_execute($stmt)){
+                mysqli_stmt_close($stmt);
                 header("Location: paginas/usuarios_dashboard.php");
                 exit();
             }else{
+                mysqli_stmt_close($stmt);
                 die("Error al actualizar el estado del usuario");
             }
-
-            mysqli_stmt_close($stmt);
         }else{
             die("Error al preparar la consulta");
         }

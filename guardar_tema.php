@@ -1,13 +1,19 @@
 <?php 
-    require_once './conexion.php';
     session_start();
+
+    if(!isset($_SESSION['usuario_actual'])){
+        die("Acceso denegado");
+    }
+
+    require_once './componentes/verificar_baneo.php';
+    require_once './conexion.php';
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $titulo = trim($_POST['titulo']);
         $contenido = trim($_POST['contenido']);
         $id_categoria = trim($_POST['categoria']);
 
-        $id_usuario_actual = $_SESSION['usuario_actual']['id'];
+        $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
 
         $errores = [];
 
@@ -39,13 +45,13 @@
             mysqli_stmt_bind_param($stmt, 'ssii', $titulo, $contenido, $id_categoria, $id_usuario_actual);
 
             if(mysqli_stmt_execute($stmt)){
+                mysqli_stmt_close($stmt);
                 header("Location: paginas/discusiones.php");
                 exit();
             }else {
+                mysqli_stmt_close($stmt);
                 die("Error al guardar el tema");
             }
-
-            mysqli_stmt_close($stmt);
         }else{
             die("Error preparando la consulta SQL");
         }
