@@ -1,4 +1,6 @@
 <?php 
+
+    require_once __DIR__ . '/./verificar_baneo.php';
     require_once __DIR__ . '/../conexion.php';
 
     if(isset($_GET['busqueda']) && trim($_GET['busqueda'] != '')){
@@ -20,9 +22,8 @@
         mysqli_stmt_bind_param($stmt_busqueda, "ss", $parametro_busqueda, $parametro_busqueda);
         mysqli_stmt_execute($stmt_busqueda);
         $resultado_busqueda = mysqli_stmt_get_result($stmt_busqueda);
-
+        mysqli_stmt_close($stmt_busqueda);
     }else{
-
         $sql_temas = "SELECT 
         temas.*,
         usuarios.username,

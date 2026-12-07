@@ -1,7 +1,6 @@
 <?php 
-    require_once __DIR__ . '/../conexion.php';
-
     require_once __DIR__ . '/./verificar_baneo.php';
+    require_once __DIR__ . '/../conexion.php';
 
     if(isset($_SESSION['usuario_actual'])){
         $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
@@ -37,5 +36,7 @@
             $resultado_temas = mysqli_stmt_get_result($stmt_temas);
             mysqli_stmt_close($stmt_temas);
         }
+    }else{
+        die("Acceso denegado");
     }
 ?>

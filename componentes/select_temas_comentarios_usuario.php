@@ -1,7 +1,6 @@
 <?php 
-    require_once __DIR__ . '/../conexion.php';
-
     require_once __DIR__ . '/./verificar_baneo.php';
+    require_once __DIR__ . '/../conexion.php';
 
     if(isset($_SESSION['usuario_actual'])){
         $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
@@ -20,5 +19,7 @@
 
         $total_temas = $datos_estadisticas['total_temas'];
         $total_comentarios = $datos_estadisticas['total_comentarios'];
+    }else{
+        die("Acceso denegado");
     }
 ?>

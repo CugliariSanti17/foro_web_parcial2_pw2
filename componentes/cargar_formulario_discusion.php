@@ -1,7 +1,8 @@
 <?php 
-    require_once '../conexion.php';
+    require_once __DIR__ . '/./verificar_baneo.php';
+    require_once __DIR__ . '/../conexion.php';
 
-    $id_usuario_actual = 1; // Variable provisoria hasta agregar session
+    $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 
     $id_tema = "";
     $titulo = "";
@@ -51,10 +52,8 @@
                 $es_edicion = true;
                 $titulo_pagina = "Editar tema";
                 $url_form = "../editar_tema.php";
-
-
             }else{
-                echo "<p>El tema solicitado no existe</p>";
+                die("El tema solicitado no existe");
             }
         }
     }

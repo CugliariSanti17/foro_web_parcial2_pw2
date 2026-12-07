@@ -1,4 +1,5 @@
 <?php 
+    require_once __DIR__ . '/./verificar_baneo.php';
     require_once __DIR__ . '/../conexion.php';
 
     $id_tema = (int) $_GET['id'];
@@ -20,6 +21,7 @@
     $resultado_tema = mysqli_stmt_get_result($stmt_tema);
 
     $tema = mysqli_fetch_assoc($resultado_tema);
+    mysqli_stmt_close($stmt_tema);
 
     if(!$tema){
         die("El tema que buscas no existe o fue eliminado.");
@@ -38,4 +40,5 @@
     mysqli_stmt_bind_param($stmt_respuestas, "i", $id_tema);
     mysqli_stmt_execute($stmt_respuestas);
     $resultado_respuestas = mysqli_stmt_get_result($stmt_respuestas);
+    mysqli_stmt_close($stmt_respuestas);
 ?>

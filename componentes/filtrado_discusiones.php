@@ -1,7 +1,6 @@
 <?php 
-    require_once __DIR__ . '/../conexion.php';
-
     require_once __DIR__ . '/./verificar_baneo.php';
+    require_once __DIR__ . '/../conexion.php';
 
      $sql_discusiones = "SELECT 
         temas.*,
@@ -45,4 +44,5 @@
 
     mysqli_stmt_execute($stmt_discusiones);
     $resultado_discusiones = mysqli_stmt_get_result($stmt_discusiones);
+    mysqli_stmt_close($stmt_discusiones);
 ?>

@@ -1,7 +1,6 @@
 <?php 
-    require_once __DIR__ . '/../conexion.php';
-
     require_once __DIR__ . '/./verificar_baneo.php';
+    require_once __DIR__ . '/../conexion.php';
 
     $motivos_validos = [
         'falta_temas'   => 'Faltan categorías',
