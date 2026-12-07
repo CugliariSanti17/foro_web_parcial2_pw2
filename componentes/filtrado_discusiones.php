@@ -1,6 +1,8 @@
 <?php 
     require_once __DIR__ . '/../conexion.php';
 
+    require_once __DIR__ . '/./verificar_baneo.php';
+
      $sql_discusiones = "SELECT 
         temas.*,
         usuarios.username,

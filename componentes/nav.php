@@ -21,12 +21,13 @@
                 <div class="dropdown-contenido">
                     <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/miPerfil.php">Mi perfil</a>
                     <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/misTemas.php">Mis temas</a>
-                    <hr>
                     <?php 
                         if($_SESSION['usuario_actual']['rol'] == "admin"){
                             ?>
+                            <hr>
                             <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/usuarios_dashboard.php">Ver usuarios</a>
                             <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/topicos_dashboard.php">Ver tópicos</a>
+                            <a href="/Cugliari_Santiago_2doParcial_PW2/paginas/sugerencias_dashboard.php">Ver sugerencias</a>
                         <?php
                         }
                     ?>                

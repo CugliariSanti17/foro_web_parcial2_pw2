@@ -31,6 +31,20 @@
             <h2>Mis temas creados</h2>
             <a href="./formularioDiscusion.php" class="btn-agregar">+ Agregar</a>
         </div>
+
+        <?php 
+                if(isset($_SESSION['error'])){
+                    ?>
+                    <p class="msj-error">Ocurrió un error al eliminar la sugerencia</p>
+                    <?php
+                }
+
+                if(isset($_SESSION['exito'])){
+                    ?>
+                    <p class="msj-exito">Sugerencia eliminada correctamente</p>
+                    <?php
+                }
+            ?>
         
         <form action="" method="GET" class="buscador-temas">
             <input type="text" name="busqueda" id="busqueda" placeholder="Buscar tema por título..." aria-label="Buscar tema" value="<?= htmlspecialchars($_GET['busqueda'] ?? '')?>">
@@ -69,16 +83,15 @@
                                     <?php
                                     }
                                 }else{
-
+                                    ?>
+                                    <p class="sin-resultados">No se encontraron temas creados.</p>
+                                    <?php
                                 }
                             }
                         ?>
                 </tbody>
             </table>
         </div>
-
-        <!-- Estado vacío (para mostrar con PHP si no hay resultados) -->
-        <!-- <p class="sin-resultados">No se encontraron temas creados.</p> -->
     </section>
 
     <?php 

@@ -63,7 +63,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Filas de ejemplo (después las reemplazás con el foreach de PHP) -->
                         <?php 
                            if(isset($resultado_categorias)){
                                 if(mysqli_num_rows($resultado_categorias) > 0){

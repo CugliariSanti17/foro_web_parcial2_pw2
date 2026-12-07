@@ -33,11 +33,14 @@
 
             if(mysqli_stmt_execute($stmt_eliminar)){
                 mysqli_stmt_close($stmt_eliminar);
+                $_SESSION['exito'] = "El tema se eliminó correctamente";
                 header("Location: paginas/misTemas.php");
                 exit();
             }else{
                 mysqli_stmt_close($stmt_eliminar);
-                die("Error al eliminar el tema");
+                $_SESSION['error'] = "Error al eliminar el tema";
+                header("Location: paginas/misTemas.php");
+                exit();
             }
         }else{
             die("Error al preparar la consulta");

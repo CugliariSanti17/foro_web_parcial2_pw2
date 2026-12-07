@@ -201,6 +201,26 @@
     box-shadow: 1px 1px 0 #111111;
 }
 
+.msj-exito,
+.msj-error {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #111111;
+    border: 3px solid #111111;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 #111111;
+}
+
+.msj-exito {
+    background-color: #caffbf;
+}
+
+.msj-error {
+    background-color: #ffadad;
+}
+
 .sin-resultados {
     margin-top: 1rem;
     padding: 1.25rem;
