@@ -107,6 +107,10 @@
         </section>
     </main>
 
-    <?php include_once '../componentes/footer.php'; ?>
+    <?php 
+    include_once '../componentes/footer.php'; 
+    unset($_SESSION['exito']);
+    unset($_SESSION['error']);
+    ?>
 </body>
 </html>

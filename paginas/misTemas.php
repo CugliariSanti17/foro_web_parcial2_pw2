@@ -96,6 +96,8 @@
 
     <?php 
         require_once '../componentes/footer.php';
+        unset($_SESSION['error']);
+        unset($_SESSION['exito']);
     ?>
 </body>
 </html>

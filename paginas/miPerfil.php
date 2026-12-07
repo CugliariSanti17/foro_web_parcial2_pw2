@@ -1,7 +1,7 @@
 <?php 
     session_start();
 
-    if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['esta_baneado'] == 1){
+    if(!isset($_SESSION['usuario_actual'])){
         header("Location: ./login.php"); 
         exit();
     }
