@@ -9,8 +9,10 @@
     require_once './conexion.php';
     require_once './componentes/select_temas_index.php';
 
+    date_default_timezone_set('America/Argentina/Buenos_Aires');
+
     if(isset($_COOKIE['ultima_visita'])){
-        $mensaje_cookie = "Tu ultima visita fue el " . $_COOKIE['ultima_visita'];
+        $mensaje_cookie = "Tu ultima visita fue el " . htmlspecialchars($_COOKIE['ultima_visita']);
     }else{
         $mensaje_cookie = "Bienvenido por primera vez al foro";
     }
