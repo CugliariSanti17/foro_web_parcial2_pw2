@@ -29,7 +29,6 @@
             $errores['contenido'] = 'El contenido debe tener más de 5 caracteres';
         }
 
-
         if(count($errores) > 0){
             $_SESSION['errores'] = $errores;
             $_SESSION['datos'] = $_POST;
@@ -72,7 +71,7 @@
                 header("Location: paginas/tema.php?id=" . $id_tema);
                 exit();
             }else{
-            mysqli_stmt_close($stmt_update);
+                mysqli_stmt_close($stmt_update);
                 die("Error al actualizar el tema");
             }
         }else{
