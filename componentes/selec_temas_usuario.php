@@ -4,6 +4,7 @@
 
     if(isset($_SESSION['usuario_actual'])){
         $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
+        $id_usuario = (int) $_GET['id'];
         $busqueda = trim($_GET['busqueda']  ?? '');
 
         if(!empty($busqueda)){
@@ -27,8 +28,17 @@
             INNER JOIN categorias ON temas.id_categoria = categorias.id_categoria
             WHERE temas.id_usuario = ?";
 
+            if(isset($_GET['id'])){
+                $sql_temas .= " ORDER BY fecha_creacion DESC";
+            }
+            
             $stmt_temas = mysqli_prepare($conexion, $sql_temas);
-            mysqli_stmt_bind_param($stmt_temas, 'i', $id_usuario_actual);
+
+            if(isset($_GET['id'])){
+                mysqli_stmt_bind_param($stmt_temas, 'i', $id_usuario);
+            }else{
+                mysqli_stmt_bind_param($stmt_temas, 'i', $id_usuario_actual);
+            }
         }
         
         if($stmt_temas){

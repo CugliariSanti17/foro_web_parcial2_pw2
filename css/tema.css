@@ -9,7 +9,6 @@
     gap: 2rem;
 }
 
-/* Tarjeta principal del post */
 .tema-detalle-card {
     background-color: #fff;
     border: 2px solid #1a1a1a;
@@ -53,6 +52,15 @@
 .meta-info {
     display: flex;
     flex-direction: column;
+}
+
+.meta-info a{
+    text-decoration: none;
+    color: #1a1a1a;
+}
+
+.meta-info a:hover{
+    color: #666;
 }
 
 .meta-info span {
@@ -123,8 +131,13 @@
     color: #555;
 }
 
-.comentario-meta strong {
+.comentario-meta a{
+    text-decoration: none;
     color: #1a1a1a;
+}
+
+.comentario-meta a:hover{
+    color: #666;
 }
 
 .rol-admin {

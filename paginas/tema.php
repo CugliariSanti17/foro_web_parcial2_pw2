@@ -6,12 +6,11 @@
         exit();
     }
 
-    require_once '../conexion.php';  
-     
     if (!isset($_GET['id']) || !is_numeric($_GET['id'])){
         die("Error: Tema no encontrado o URL inválida.");
     }
 
+    require_once '../conexion.php';  
     require_once '../componentes/select_temas_respuestas.php';
     
     $sql_vistas = "UPDATE temas SET vistas = vistas + 1 WHERE id_tema = $id_tema";
@@ -79,9 +78,7 @@
                             <?= strtoupper(substr($tema['username'], 0, 1)) ?>
                         </div>
                         <div class="meta-info">
-                            <strong>
-                                <?=htmlspecialchars($tema['username'])?>
-                            </strong>
+                            <a href="./perfil_usuario.php?id=<?=$tema['id_usuario']?>"><strong><?=htmlspecialchars($tema['username'])?></strong></a>
                             <span>Publicado el
                                 <?=date('d/m/Y H:i', strtotime($tema['fecha_creacion']))?>
                             </span>
@@ -152,9 +149,9 @@
                                 </div>
                                 <div class="comentario-contenido">
                                     <div class="comentario-meta">
-                                        <strong>@
+                                        <a href="./perfil_usuario.php?id=<?=$tema['id_usuario']?>"><strong>@
                                             <?=htmlspecialchars($respuesta['username'])?>
-                                        </strong> <span>•
+                                        </strong></a> <span>•
                                             <?=date('d/m/Y H:i', strtotime($respuesta['fecha_creacion']))?>
                                         </span>
                                     </div>

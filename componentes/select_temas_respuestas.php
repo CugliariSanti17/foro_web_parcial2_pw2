@@ -7,6 +7,7 @@
     $sql_tema = "SELECT 
         temas.*,
         usuarios.username,
+        usuarios.id_usuario,
         categorias.nombre AS nombre_categoria,
         categorias.color_etiqueta
         FROM temas
