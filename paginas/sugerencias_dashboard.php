@@ -20,7 +20,9 @@
     <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <?php include_once '../componentes/nav.php'; ?>
+    <?php 
+        include_once '../componentes/nav.php'; 
+    ?>
 
     <main class="dashboard-container">
         <section class="sugerencias-section">
@@ -34,13 +36,13 @@
             <?php 
                 if(isset($_SESSION['error'])){
                     ?>
-                    <p class="msj-error">Ocurrió un error al eliminar la sugerencia</p>
+                    <p class="msj-error"><?=$_SESSION['error']?></p>
                     <?php
                 }
 
                 if(isset($_SESSION['exito'])){
                     ?>
-                    <p class="msj-exito">Sugerencia eliminada correctamente</p>
+                    <p class="msj-exito"><?=$_SESSION['exito']?></p>
                     <?php
                 }
             ?>
@@ -75,14 +77,14 @@
                                     <tr>
                                         <td class="celda-id"><?=$sugerencia['id_sugerencia']?></td>
                                         <td class="celda-remitente">
-                                            <span class="remitente-nombre"><?=trim($sugerencia['nombre']) . trim($sugerencia['apellido'])?></span>
-                                            <a href="mailto:lucia.f@ejemplo.com" class="remitente-email"><?=trim($sugerencia['email'])?></a>
+                                            <span class="remitente-nombre"><?=htmlspecialchars($sugerencia['nombre']) . htmlspecialchars($sugerencia['apellido'])?></span>
+                                            <a href="mailto:lucia.f@ejemplo.com" class="remitente-email"><?=htmlspecialchars($sugerencia['email'])?></a>
                                         </td>
                                         <td>
-                                            <span class="badge-motivo motivo-<?=trim($sugerencia['motivo'])?>"><?=trim($sugerencia['motivo'])?></span>
+                                            <span class="badge-motivo motivo-<?=htmlspecialchars($sugerencia['motivo'])?>"><?=htmlspecialchars($sugerencia['motivo'])?></span>
                                         </td>
                                         <td class="celda-mensaje">
-                                           <?=trim($sugerencia['mensaje'])?>
+                                           <?=htmlspecialchars($sugerencia['mensaje'])?>
                                         </td>
                                         <td class="celda-fecha"><?=$sugerencia['fecha_envio']?></td>
                                         <td class="celda-acciones">

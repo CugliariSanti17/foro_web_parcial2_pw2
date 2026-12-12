@@ -18,7 +18,7 @@
         $errores = [];
 
         if (empty($titulo) || empty($contenido) || empty($id_categoria)) {
-            $errores['general'] = 'Todos los campos deben ser completos'
+            $errores['general'] = 'Todos los campos deben ser completos';
         }
 
         if(strlen($titulo) <= 5){
@@ -67,11 +67,11 @@
             mysqli_stmt_bind_param($stmt_actualizar_tema, 'ssiii', $titulo, $contenido, $id_categoria, $id_tema, $id_usuario_actual);
 
             if(mysqli_stmt_execute($stmt_actualizar_tema)){
-                mysqli_stmt_close($stmt_update);
+                mysqli_stmt_close($stmt_actualizar_tema);
                 header("Location: paginas/tema.php?id=" . $id_tema);
                 exit();
             }else{
-                mysqli_stmt_close($stmt_update);
+                mysqli_stmt_close($stmt_actualizar_tema);
                 die("Error al actualizar el tema");
             }
         }else{

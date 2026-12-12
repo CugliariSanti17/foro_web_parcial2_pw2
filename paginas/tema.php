@@ -89,7 +89,7 @@
                             <?= strtoupper(substr($tema['username'], 0, 1)) ?>
                         </div>
                         <div class="meta-info">
-                            <a href="./perfil_usuario.php?id=<?=$tema['id_usuario']?>"><strong><?=htmlspecialchars($tema['username'])?></strong></a>
+                            <a href="<?=$tema['username'] == $_SESSION['usuario_actual']['username'] ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $tema['id_usuario']?>"><strong><?=htmlspecialchars($tema['username'])?></strong></a>
                             <span>Publicado el
                                 <?=date('d/m/Y H:i', strtotime($tema['fecha_creacion']))?>
                             </span>
@@ -160,7 +160,7 @@
                                 </div>
                                 <div class="comentario-contenido">
                                     <div class="comentario-meta">
-                                        <a href="./perfil_usuario.php?id=<?=$tema['id_usuario']?>"><strong>@
+                                        <a href="<?=$respuesta['username'] == $_SESSION['usuario_actual']['username'] ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $respuesta['id_usuario']?>"><strong>@
                                             <?=htmlspecialchars($respuesta['username'])?>
                                         </strong></a> <span>•
                                             <?=date('d/m/Y H:i', strtotime($respuesta['fecha_creacion']))?>

@@ -35,13 +35,13 @@
         <?php 
                 if(isset($_SESSION['error'])){
                     ?>
-                    <p class="msj-error">Ocurrió un error al eliminar la sugerencia</p>
+                    <p class="msj-error"><?=$_SESSION['error']?></p>
                     <?php
                 }
 
                 if(isset($_SESSION['exito'])){
                     ?>
-                    <p class="msj-exito">Sugerencia eliminada correctamente</p>
+                    <p class="msj-exito"><?=$_SESSION['exito']?></p>
                     <?php
                 }
             ?>

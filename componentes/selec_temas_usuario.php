@@ -4,7 +4,7 @@
 
     if(isset($_SESSION['usuario_actual'])){
         $id_usuario_actual = (int) $_SESSION['usuario_actual']['id'];
-        $id_usuario = (int) $_GET['id'];
+        $id_usuario = isset($_GET['id']) ? (int) $_GET['id'] : null;
         $busqueda = trim($_GET['busqueda']  ?? '');
 
         if(!empty($busqueda)){
@@ -14,7 +14,8 @@
             categorias.color_etiqueta
             FROM temas
             INNER JOIN categorias ON temas.id_categoria = categorias.id_categoria
-            WHERE temas.id_usuario = ? AND temas.titulo LIKE ?";
+            WHERE temas.id_usuario = ? AND temas.titulo LIKE ?
+            ORDER BY temas.fecha_creacion DESC";
 
             $stmt_temas = mysqli_prepare($conexion, $sql_temas);
             $termino = "%" . $busqueda . "%";
@@ -26,15 +27,12 @@
             categorias.color_etiqueta
             FROM temas
             INNER JOIN categorias ON temas.id_categoria = categorias.id_categoria
-            WHERE temas.id_usuario = ?";
-
-            if(isset($_GET['id'])){
-                $sql_temas .= " ORDER BY fecha_creacion DESC";
-            }
+            WHERE temas.id_usuario = ?
+            ORDER BY temas.fecha_creacion DESC";
             
             $stmt_temas = mysqli_prepare($conexion, $sql_temas);
 
-            if(isset($_GET['id'])){
+            if($id_usuario !== null){
                 mysqli_stmt_bind_param($stmt_temas, 'i', $id_usuario);
             }else{
                 mysqli_stmt_bind_param($stmt_temas, 'i', $id_usuario_actual);

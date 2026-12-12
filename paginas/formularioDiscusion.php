@@ -90,7 +90,7 @@
 
                 <div class="form-group">
                     <label for="contenido">Contenido</label>
-                    <textarea id="contenido" name="contenido" rows="10" placeholder="Explica tu duda o comparte tu idea con detalle..." required><?=$_SESSION['datos']['titulo'] ?? htmlspecialchars($contenido ?? '')?></textarea>
+                    <textarea id="contenido" name="contenido" rows="10" placeholder="Explica tu duda o comparte tu idea con detalle..." required><?=$_SESSION['datos']['contenido'] ?? htmlspecialchars($contenido ?? '')?></textarea>
 
                     <?php 
                     if(isset($_SESSION['errores']['contenido'])){

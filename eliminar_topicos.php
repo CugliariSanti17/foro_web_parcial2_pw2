@@ -21,7 +21,7 @@
             $resultado_verificar = mysqli_stmt_get_result($stmt_verificar);
             mysqli_stmt_close($stmt_verificar);
 
-            if($resultado_verificar > 0){
+            if(mysqli_num_rows($resultado_verificar) > 0){
                 $_SESSION['error'] = "No se puede eliminar la categoría porque tiene temas asociados.";
                 header("Location: paginas/topicos_dashboard.php");
                 exit();
