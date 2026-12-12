@@ -29,21 +29,23 @@
             $errores_password['password_confirmar'] = "Las contraseñas deben coincidir";
         }
 
-        $sql_verificar_contrasenia = "SELECT contraseña FROM usuarios WHERE id_usuario = ?";
-        $stmt_verificar_contrasenia = mysqli_prepare($conexion, $sql_verificar_contrasenia);
-        mysqli_stmt_bind_param($stmt_verificar_contrasenia, 'i', $id_usuario_actual);
-        mysqli_stmt_execute($stmt_verificar_contrasenia);
-        $resultado_contrasenia = mysqli_stmt_get_result($stmt_verificar_contrasenia);
-        $dato_contrasenia = mysqli_fetch_assoc($resultado_contrasenia);
-        mysqli_stmt_close($stmt_verificar_contrasenia);
+        if(count($errores) == 0){
+            $sql_verificar_contrasenia = "SELECT contraseña FROM usuarios WHERE id_usuario = ?";
+            $stmt_verificar_contrasenia = mysqli_prepare($conexion, $sql_verificar_contrasenia);
+            mysqli_stmt_bind_param($stmt_verificar_contrasenia, 'i', $id_usuario_actual);
+            mysqli_stmt_execute($stmt_verificar_contrasenia);
+            $resultado_contrasenia = mysqli_stmt_get_result($stmt_verificar_contrasenia);
+            $dato_contrasenia = mysqli_fetch_assoc($resultado_contrasenia);
+            mysqli_stmt_close($stmt_verificar_contrasenia);
 
 
-        if($dato_contrasenia){
-            if(!password_verify($contrasenia_actual, $dato_contrasenia['contraseña'])){
-                $errores_password['password_actual'] = "La contraseña ingresada no coincide con la actual";
+            if($dato_contrasenia){
+                if(!password_verify($contrasenia_actual, $dato_contrasenia['contraseña'])){
+                    $errores_password['password_actual'] = "La contraseña ingresada no coincide con la actual";
+                }
             }
         }
-
+        
         if(count($errores_password) > 0){
             $_SESSION['errores_password'] = $errores_password;
 
@@ -62,6 +64,7 @@
             if(mysqli_stmt_execute($stmt_actualizar_contrasenia)){
                 mysqli_stmt_close($stmt_actualizar_contrasenia);
                 $_SESSION['exito_password'] = "Contraseña cambiada con éxito";
+                session_regenerate_id(true);
                 header("Location: paginas/miPerfil.php#formContrasenia");
                 exit();
             }else{
