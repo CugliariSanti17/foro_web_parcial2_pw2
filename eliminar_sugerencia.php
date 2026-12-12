@@ -1,13 +1,13 @@
 <?php 
     session_start();
 
+    require_once './conexion.php';
+    require_once './componentes/verificar_baneo.php';
+    
     if(!isset($_SESSION['usuario_actual']) || $_SESSION['usuario_actual']['rol'] != 'admin'){
         header("Location: index.php");
         exit();
     }
-
-    require_once './componentes/verificar_baneo.php';
-    require_once './conexion.php';
     
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $id_sugerencia = (int) $_POST['id_sugerencia'];
