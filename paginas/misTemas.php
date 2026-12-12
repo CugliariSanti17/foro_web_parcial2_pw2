@@ -72,7 +72,7 @@
                                             <a href="./tema.php?id=<?=$tema['id_tema']?>" class="link-tema"><?=htmlspecialchars($tema['titulo'])?></a>
                                         </td>
                                         <td><span class="badge-categoria <?=htmlspecialchars($tema['color_etiqueta'])?>"><?=htmlspecialchars($tema['nombre_categoria'])?></span></td>
-                                        <td><?=htmlspecialchars($tema['fecha_creacion'])?></td>
+                                        <td><?=$tema['fecha_creacion']?></td>
                                         <td class="celda-acciones">
                                             <form action="../eliminar_misTemas.php" method="POST" onsubmit="return confirm('¿Seguro que querés eliminar este tema?');">
                                                 <input type="hidden" name="id_tema" value="<?=$tema['id_tema']?>">

@@ -6,12 +6,13 @@
         exit();
     }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear - Editar Topicos | El Tintero</title>
+    <title>Crear tópicos | El Tintero</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/formularios.css">
     <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
@@ -44,7 +45,7 @@
                 
                 <div class="form-group">
                     <label for="nombre_categoria">Nombre de la Categoría</label>
-                    <input type="text" id="nombre_categoria" name="nombre_categoria" placeholder="Ej: Bases de Datos, Off-Topic, etc." value="<?=$_SESSION['datos']['nombre_categoria'] ?? '' ?>"required>
+                    <input type="text" id="nombre_categoria" name="nombre_categoria" placeholder="Ej: Bases de Datos, Off-Topic, etc." value="<?=htmlspecialchars($_SESSION['datos']['nombre_categoria']) ?? '' ?>" required>
 
                     <?php 
                     if(isset($_SESSION['errores']['nombre'])){
@@ -57,7 +58,7 @@
 
                 <div class="form-group">
                     <label for="descripcion_categoria">Descripción breve</label>
-                    <textarea id="descripcion_categoria" name="descripcion_categoria" rows="3" placeholder="¿De qué trata esta sección?" required><?=$_SESSION['datos']['descripcion_categoria'] ?? '' ?></textarea>
+                    <textarea id="descripcion_categoria" name="descripcion_categoria" rows="3" placeholder="¿De qué trata esta sección?" required><?=htmlspecialchars($_SESSION['datos']['descripcion_categoria']) ?? '' ?></textarea>
                     <?php 
                     if(isset($_SESSION['errores']['descripcion'])){
                     ?>

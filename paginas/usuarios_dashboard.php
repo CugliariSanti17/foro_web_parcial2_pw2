@@ -91,7 +91,7 @@
                                             <?php
                                             }
                                         ?>
-                                        <td class="col-fecha"><?=htmlspecialchars($resultado_usuarios['fecha_registro'])?></td>
+                                        <td class="col-fecha"><?=$resultado_usuarios['fecha_registro']?></td>
                                         <td class="col-acciones">
                                             <form action="../banear_desbanear_usuario.php" method="POST">
                                                 <input type="hidden" name="id_usuario" value="<?=$resultado_usuarios['id_usuario']?>">

@@ -45,17 +45,17 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required value="<?=$_SESSION['datos']['nombre'] ?? '' ?>">
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required value="<?=htmlspecialchars($_SESSION['datos']['nombre']) ?? '' ?>">
                         </div>
                         <div class="form-group">
                             <label for="apellido">Apellido</label>
-                            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required value="<?=$_SESSION['datos']['apellido'] ?? '' ?>">
+                            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required value="<?=htmlspecialchars($_SESSION['datos']['apellido']) ?? '' ?>">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Correo Electrónico</label>
-                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required value="<?=$_SESSION['datos']['email'] ?? '' ?>">
+                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required value="<?=htmlspecialchars($_SESSION['datos']['email']) ?? '' ?>">
                         <?php 
                              if(isset($_SESSION['errores']['email'])){
                                 ?>
@@ -79,7 +79,7 @@
 
                     <div class="form-group">
                         <label for="mensaje">Mensaje</label>
-                        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu sugerencia o idea aquí..." required><?=$_SESSION['datos']['mensaje'] ?? '' ?></textarea>
+                        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu sugerencia o idea aquí..." required><?=htmlspecialchars($_SESSION['datos']['mensaje']) ?? '' ?></textarea>
                         <?php 
                              if(isset($_SESSION['errores']['mensaje'])){
                                 ?>
@@ -94,7 +94,7 @@
             </div>
         </main>
 
-        <!-- Informacion extra -->
+        <!-- informacion extra -->
         <aside class="foro-sidebar">
             <div class="card-sidebar card-info-contacto">
                 <h3>¿Por qué enviar sugerencias?</h3>

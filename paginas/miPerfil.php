@@ -87,7 +87,7 @@
             </article>
 
             <article class="stat-card">
-                <span class="stat-numero"><?=htmlspecialchars(date('Y-m-d', strtotime($_SESSION['usuario_actual']['fecha_registro'])))?></span>
+                <span class="stat-numero"><?=date('Y-m-d', strtotime($_SESSION['usuario_actual']['fecha_registro']))?></span>
                 <span class="stat-label">Miembro desde</span>
             </article>
         </section>
@@ -115,7 +115,7 @@
 
                 <div class="form-group">
                     <label for="username">Nombre de usuario</label>
-                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($_SESSION['datos']['username'] ?? $_SESSION['usuario_actual']['username']) ?>" required>
+                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($_SESSION['datos']['username'] ?? htmlspecialchars($_SESSION['usuario_actual']['username'])) ?>" required>
 
                     <?php 
                     if(isset($_SESSION['errores']['username'])){

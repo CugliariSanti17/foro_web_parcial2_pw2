@@ -45,7 +45,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?=$usuario_perfil['username']?> | El tintero</title>
+    <title><?=htmlspecialchars($usuario_perfil['username'])?> | El tintero</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/perfil_usuario.css">
     <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
@@ -82,7 +82,7 @@
                     <span class="stat-label">Comentarios</span>
                 </div>
                 <div class="stat-box stat-fecha">
-                    <span class="stat-valor"><?=htmlspecialchars(date('Y-m-d', strtotime($usuario_perfil['fecha_registro'])))?></span>
+                    <span class="stat-valor"><?=date('Y-m-d', strtotime($usuario_perfil['fecha_registro']))?></span>
                     <span class="stat-label">Fecha de registro</span>
                 </div>
             </div>
@@ -126,6 +126,8 @@
         </section>
     </main>
 
-    <?php include_once '../componentes/footer.php'; ?>
+    <?php 
+        include_once '../componentes/footer.php'; 
+    ?>
 </body>
 </html>

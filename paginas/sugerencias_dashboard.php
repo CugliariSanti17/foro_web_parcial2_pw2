@@ -78,7 +78,7 @@
                                         <td class="celda-id"><?=$sugerencia['id_sugerencia']?></td>
                                         <td class="celda-remitente">
                                             <span class="remitente-nombre"><?=htmlspecialchars($sugerencia['nombre']) . htmlspecialchars($sugerencia['apellido'])?></span>
-                                            <a href="mailto:lucia.f@ejemplo.com" class="remitente-email"><?=htmlspecialchars($sugerencia['email'])?></a>
+                                            <a href="mailto:<?=htmlspecialchars($sugerencia['email'])?>" class="remitente-email"><?=htmlspecialchars($sugerencia['email'])?></a>
                                         </td>
                                         <td>
                                             <span class="badge-motivo motivo-<?=htmlspecialchars($sugerencia['motivo'])?>"><?=htmlspecialchars($sugerencia['motivo'])?></span>

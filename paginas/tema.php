@@ -61,7 +61,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?=$tema['titulo']?> | El Tintero</title>
+    <title><?=htmlspecialchars($tema['titulo'])?> | El Tintero</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/tema.css">
     <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
@@ -72,9 +72,8 @@
     <?php 
         include_once '../componentes/nav.php'
     ?>
-    <div class="container contenedor-tema">
 
-        <!-- Publicación Principal -->
+    <div class="container contenedor-tema">
         <main class="tema-principal">
             <div class="tema-detalle-card">
                 <div class="tema-cabecera">
@@ -89,7 +88,7 @@
                             <?= strtoupper(substr($tema['username'], 0, 1)) ?>
                         </div>
                         <div class="meta-info">
-                            <a href="<?=$tema['username'] == $_SESSION['usuario_actual']['username'] ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $tema['id_usuario']?>"><strong><?=htmlspecialchars($tema['username'])?></strong></a>
+                            <a href="<?=htmlspecialchars($tema['username']) == htmlspecialchars($_SESSION['usuario_actual']['username']) ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $tema['id_usuario']?>"><strong><?=htmlspecialchars($tema['username'])?></strong></a>
                             <span>Publicado el
                                 <?=date('d/m/Y H:i', strtotime($tema['fecha_creacion']))?>
                             </span>
@@ -138,7 +137,7 @@
                 
             </div>
 
-            <!-- Sección de Respuestas -->
+            <!-- respuestas -->
             <section class="seccion-respuestas">
                 <h2>Respuestas (<?=mysqli_num_rows($resultado_respuestas)?>)</h2>
                 <?php 
@@ -160,7 +159,7 @@
                                 </div>
                                 <div class="comentario-contenido">
                                     <div class="comentario-meta">
-                                        <a href="<?=$respuesta['username'] == $_SESSION['usuario_actual']['username'] ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $respuesta['id_usuario']?>"><strong>@
+                                        <a href="<?=htmlspecialchars($respuesta['username']) == htmlspecialchars($_SESSION['usuario_actual']['username']) ? "./miPerfil.php" : "./perfil_usuario.php?id=" . $respuesta['id_usuario']?>"><strong>@
                                             <?=htmlspecialchars($respuesta['username'])?>
                                         </strong></a> <span>•
                                             <?=date('d/m/Y H:i', strtotime($respuesta['fecha_creacion']))?>
@@ -192,7 +191,7 @@
                     ?>
             </section>
 
-            <!-- Formulario para responder -->
+            <!-- formulario para responder -->
             <section class="caja-respuesta">
                 <h3>Dejar una respuesta</h3>
                 <form action="../guardar_respuesta.php" method="POST">
@@ -213,7 +212,7 @@
             </section>
         </main>
 
-        <!-- Barra lateral con información -->
+        <!-- información -->
         <aside class="foro-sidebar">
             <div class="card-sidebar">
                 <h3>Acerca de este tema</h3>

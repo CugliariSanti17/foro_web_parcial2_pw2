@@ -70,12 +70,12 @@
                                         ?>
                                             <tr>
                                                 <td class="celda-id"><?=$categoria['id_categoria']?></td>
-                                                <td class="celda-nombre"><?=trim($categoria['nombre'])?></td>
+                                                <td class="celda-nombre"><?=htmlspecialchars($categoria['nombre'])?></td>
                                                 <td class="celda-descripcion">
-                                                    <?=trim($categoria['descripcion'])?>
+                                                    <?=htmlspecialchars($categoria['descripcion'])?>
                                                 <td>
                                                     <div class="color-preview">
-                                                        <span class="badge-categoria <?=trim($categoria['color_etiqueta'])?>"><?=trim($categoria['nombre'])?></span>
+                                                        <span class="badge-categoria <?=htmlspecialchars($categoria['color_etiqueta'])?>"><?=htmlspecialchars($categoria['nombre'])?></span>
                                                     </div>
                                                 </td>
                                                 <td class="celda-acciones">
