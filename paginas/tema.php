@@ -12,9 +12,20 @@
 
     require_once '../conexion.php';  
     require_once '../componentes/select_temas_respuestas.php';
+
+    if (!isset($_SESSION['temas_vistos'])) {
+        $_SESSION['temas_vistos'] = [];
+    }   
     
-    $sql_vistas = "UPDATE temas SET vistas = vistas + 1 WHERE id_tema = $id_tema";
-    mysqli_query($conexion, $sql_vistas);
+    if(!in_array($id_tema, $_SESSION['temas_vistos'])){
+        $sql_vistas = "UPDATE temas SET vistas = vistas + 1 WHERE id_tema = ?";
+        $stmt_vistas = mysqli_prepare($conexion, $sql_vistas);
+        mysqli_stmt_bind_param($stmt_vistas, 'i', $id_tema);
+        mysqli_stmt_execute($stmt_vistas);
+        mysqli_stmt_close($stmt_vistas);
+
+        $_SESSION['temas_vistos'][] = $id_tema;
+    }
 
     $id_usuario_actual = $_SESSION['usuario_actual']['id'];
 

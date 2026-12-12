@@ -13,6 +13,7 @@
     ";
 
     $condiciones = [];
+    $id_categoria = null;
 
     if(isset($_GET['id_categoria']) && is_numeric($_GET['id_categoria'])){
         $id_categoria = (int) $_GET['id_categoria'];
@@ -38,7 +39,7 @@
 
     $stmt_discusiones = mysqli_prepare($conexion, $sql_discusiones);
     
-    if(count($condiciones) > 0){
+    if($id_categoria !== null){
         mysqli_stmt_bind_param($stmt_discusiones, 'i', $id_categoria);
     }
 
