@@ -24,7 +24,7 @@
             $errores['mensaje'] = "El campo mensaje debe tener más de 3 caracteres";
         }
 
-        if(count($errores)){
+        if(count($errores) > 0){
             $_SESSION['errores'] = $errores;
             $_SESSION['datos'] = $_POST;
 

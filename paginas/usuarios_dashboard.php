@@ -76,7 +76,7 @@
                                 while($resultado_usuarios = mysqli_fetch_assoc($usuarios)){
                                     ?>
                                     <tr>
-                                        <td><?=htmlspecialchars($resultado_usuarios['id_usuario'])?></td>
+                                        <td><?=$resultado_usuarios['id_usuario']?></td>
                                         <td class="col-usuario"><?=htmlspecialchars($resultado_usuarios['username'])?></td>
                                         <td><?=htmlspecialchars($resultado_usuarios['email'])?></td>
                                         <td><span class="badge badge-admin"><?=htmlspecialchars(ucfirst($resultado_usuarios['rol']))?></span></td>
