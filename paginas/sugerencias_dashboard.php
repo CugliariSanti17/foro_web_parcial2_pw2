@@ -77,7 +77,7 @@
                                     <tr>
                                         <td class="celda-id"><?=$sugerencia['id_sugerencia']?></td>
                                         <td class="celda-remitente">
-                                            <span class="remitente-nombre"><?=htmlspecialchars($sugerencia['nombre']) . htmlspecialchars($sugerencia['apellido'])?></span>
+                                            <span class="remitente-nombre"><?=htmlspecialchars($sugerencia['nombre']) . " " . htmlspecialchars($sugerencia['apellido'])?></span>
                                             <a href="mailto:<?=htmlspecialchars($sugerencia['email'])?>" class="remitente-email"><?=htmlspecialchars($sugerencia['email'])?></a>
                                         </td>
                                         <td>
