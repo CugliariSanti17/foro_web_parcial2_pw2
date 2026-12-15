@@ -170,7 +170,7 @@
                                     </p>
 
                                     <?php 
-                                        if($respuesta['id_usuario'] == $id_usuario_actual){
+                                        if($respuesta['id_usuario'] == $id_usuario_actual || $_SESSION['usuario_actual']['rol'] == 'admin'){
                                         ?>
                                             <form action="../eliminar_respuesta.php" method="POST" class="form-eliminar">
                                                 <input type="hidden" name="id_respuesta" value="<?=$respuesta['id_respuesta']?>">
