@@ -29,7 +29,7 @@
             $errores_password['password_confirmar'] = "Las contraseñas deben coincidir";
         }
 
-        if(count($errores) == 0){
+        if(count($errores_password) == 0){
             $sql_verificar_contrasenia = "SELECT contraseña FROM usuarios WHERE id_usuario = ?";
             $stmt_verificar_contrasenia = mysqli_prepare($conexion, $sql_verificar_contrasenia);
             mysqli_stmt_bind_param($stmt_verificar_contrasenia, 'i', $id_usuario_actual);
