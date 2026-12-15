@@ -107,7 +107,7 @@
                         <input type="hidden" name="id_tema" value="<?=$tema['id_tema']?>">
                         <button class="btn btn-ghost">👍<?=$tema['likes']?> Likes</button>
                     </form>
-                    <button class="btn btn-ghost">Compartir</button>
+                    <!--<button class="btn btn-ghost">Compartir</button>!-->
                 </div>
                 <?php 
                     $tiempo_creacion = strtotime($tema['fecha_creacion']);
